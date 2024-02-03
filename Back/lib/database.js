@@ -1,5 +1,5 @@
 const { Sequelize, DataTypes } = require("sequelize");
-const sequelize = new Sequelize('postgres://crimson@127.0.0.1:5432/paradigm_local', { logging: false });
+const sequelize = new Sequelize(process.env.DATABASE_STRING, { logging: false });
 
 async function connect() {
   try {

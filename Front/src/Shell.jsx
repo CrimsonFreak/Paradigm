@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import axios from "axios";
+import { shellCommand } from "./scripts/apiCalls";
 
 function Shell({ text, callback }) {
   const [displayCaret, setDisplayCaret] = useState(true);
@@ -24,7 +25,7 @@ function Shell({ text, callback }) {
         if (!callback) {
           setDisplayText(d => [...d, inputText]);
           setInputText("");
-          const res = await axios.post("http://localhost:5147/ShellCommand", { command: inputText });
+          shellCommand(inputText);
         }
         else callback(inputText);
       }

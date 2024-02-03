@@ -5,6 +5,9 @@ const cookieParser = require("cookie-parser");
 
 app.use(cookieParser());
 app.use(express.json());
+app.use(express.static("dist"));
 app.use(routes);
 
-app.listen(4100, console.log("Started"));
+app.use((req, res) => res.sendFile(__dirname + "/dist/index.html"));
+
+app.listen(3900, console.log("Started"));
