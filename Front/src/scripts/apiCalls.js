@@ -1,10 +1,12 @@
 import axios from "axios";
-const {ROOT_URL} = import.meta.env;
+const { VITE_ROOT_URL } = import.meta.env;
 axios.defaults.withCredentials = true;
+
+console.log(VITE_ROOT_URL)
 
 async function ping() {
   try {
-    const res = await axios.get(ROOT_URL + "/connected");
+    const res = await axios.get(VITE_ROOT_URL + "/connected");
     return res.status == 200;
   } catch {
     return false
@@ -12,13 +14,13 @@ async function ping() {
 }
 
 async function shellCommand(command) {
-  const res = await axios.post(ROOT_URL + "/ShellCommand", { command });
+  const res = await axios.post(VITE_ROOT_URL + "/ShellCommand", { command });
   return res.data;
 }
 
 async function getProgress(gameId) {
   try {
-    const res = await axios.post(ROOT_URL + "/get-progress", { gameId });
+    const res = await axios.post(VITE_ROOT_URL + "/get-progress", { gameId });
     return res.data;
   } catch {
     return null
@@ -26,12 +28,12 @@ async function getProgress(gameId) {
 }
 
 async function setProgress(gameId, selectedAns) {
-  axios.post(ROOT_URL + "/set-progress", { gameId, selectedAns });
+  axios.post(VITE_ROOT_URL + "/set-progress", { gameId, selectedAns });
 }
 
 async function getStepForChar(characterFullName, step) {
   try {
-    const res = await axios.get(`${ROOT_URL}/characters/${characterFullName.split(" ")[0]}/${step}`);
+    const res = await axios.get(`${VITE_ROOT_URL}/characters/${characterFullName.split(" ")[0]}/${step}`);
     return res.data;
   } catch (e) {
     console.log(e);
@@ -42,7 +44,7 @@ async function getStepForChar(characterFullName, step) {
 
 async function getUserData(code, refresh, wasGonnaStartGame) {
   try {
-    const res = await axios.post(ROOT_URL + "/auth", { code, refresh, wasGonnaStartGame })
+    const res = await axios.post(VITE_ROOT_URL + "/auth", { code, refresh, wasGonnaStartGame })
     return res.data;
   } catch {
     return null
@@ -51,7 +53,7 @@ async function getUserData(code, refresh, wasGonnaStartGame) {
 
 async function getGames(userId) {
   try {
-    const res = await axios.post(ROOT_URL + "/get-games", { userId })
+    const res = await axios.post(VITE_ROOT_URL + "/get-games", { userId })
     return res.data;
   } catch {
     return null
@@ -60,7 +62,7 @@ async function getGames(userId) {
 
 async function createGame(character) {
   try {
-    const res = await axios.post(ROOT_URL + "/create-game", { character })
+    const res = await axios.post(VITE_ROOT_URL + "/create-game", { character })
     return res.data;
   } catch {
     return null

@@ -1,4 +1,4 @@
-const str = import.meta.env.DISCORD_REDIRECT;
+const str = import.meta.env.VITE_DISCORD_REDIRECT;
 function Modal_Connection({ character, callback }) {
 
   function discordConnect() {
