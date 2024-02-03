@@ -3,7 +3,7 @@ function Modal_Connection({ character, callback }) {
 
   function discordConnect() {
     localStorage.setItem("wasGonnaStartGame", "/game/" + character);
-    window.location = str
+    window.location.href = str
   }
 
   return <div className="modal-wrapper">

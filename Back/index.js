@@ -6,6 +6,7 @@ const cookieParser = require("cookie-parser");
 app.use(cookieParser());
 app.use(express.json());
 app.use(express.static("dist"));
+
 app.use(routes);
 
 app.use((req, res) => res.sendFile(__dirname + "/dist/index.html"));
