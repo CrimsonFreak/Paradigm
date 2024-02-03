@@ -4,12 +4,28 @@ const axios = require("axios");
 const { client_id, client_secret } = process.env;
 
 const headers = {
-  "Content-Type": "x-www-form-urlencoded"
+  "Content-Type": "application/x-www-form-urlencoded"
 }
 const redirect_uri = process.env.FRONT_URL + "/auth";
 
+function generateRandomString() {
+  const characters = 'abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789';
+  let randomString = '';
+
+  for (let i = 0; i < 16; i++) {
+    const randomIndex = Math.floor(Math.random() * characters.length);
+    randomString += characters.charAt(randomIndex);
+  }
+
+  return randomString;
+}
+
 async function authenticateUserFromSessionOrRefresh(req, res, next) {
 
+  if (req.url.includes("/auth")) {
+    next();
+    return;
+  }
   if (req.cookies?.session && sessions.get(req.cookies.session)) {
     res.locals.userId = sessions.get(req.cookies.session);
   }
@@ -26,6 +42,7 @@ function logRoute(req, res, next) {
 }
 
 async function getDiscordIdFromToken(grant_type, token, res) {
+  console.log(grant_type)
   try {
     const data = {
       grant_type,
@@ -68,13 +85,14 @@ async function getDiscordIdFromToken(grant_type, token, res) {
 
     return user_data.id;
   }
-  catch {
+  catch (e) {
+    console.log("err")
     return null;
   }
 }
 
 module.exports = {
-  authenticateUserFromSessionOrRefresh,
   logRoute,
-  getDiscordIdFromToken
+  getDiscordIdFromToken,
+  authenticateUserFromSessionOrRefresh,
 }

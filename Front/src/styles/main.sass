@@ -7,6 +7,9 @@ html, body
   width: 100vw
   overflow: hidden
 
+  a
+    color: #55d1f7
+
   button
     border: none
     color: white
@@ -119,6 +122,9 @@ html, body
     gap: 5px
     box-shadow: inset 0 0 15px red
     overflow: auto
+    &::-webkit-scrollbar
+      display: none
+      scrollbar: none
 
   .panels
     position: relative
@@ -150,6 +156,23 @@ html, body
     display: flex
     flex-direction: column
     gap: 25px
+    align-items: center
+    font-family: "Roboto"
+    h1
+      margin: 0
+    button
+      width: 400px
+    .disclaimer
+      padding: 10px
+      border-radius: 5px
+      background-color: #303030
+      font-size: 14px
+      width: 75%
+      max-width: 1300px
+      line-height: 1.75em
+      h3, h4
+        text-decoration: underline
+        margin: 0
 
   .games
     display: flex
@@ -227,11 +250,14 @@ html, body
     display: flex
     gap: 25px
     justify-content: center
+    flex-wrap: wrap
+    margin: 25px 0
 
     .char-selector
       max-width: 50%
       height: 800px
-      flex-basis: 400px
+      flex-basis: 300px
+      min-width: 300px
       flex: 1
       border: #377cc0 1px solid
       border-radius: 5px
@@ -263,7 +289,7 @@ html, body
         padding: 10px 5px
         border-top: 1px dashed
         height: 40%
-        overflow: scroll
+        overflow: auto
         text-overflow: ellipsis
         font-size: 12px
         font-family: "Roboto"

@@ -2,17 +2,7 @@ const fs = require("fs");
 const { Player, Game } = require("./database");
 const { getDiscordIdFromToken } = require("./middlewares");
 
-function generateRandomString() {
-  const characters = 'abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789';
-  let randomString = '';
 
-  for (let i = 0; i < 16; i++) {
-    const randomIndex = Math.floor(Math.random() * characters.length);
-    randomString += characters.charAt(randomIndex);
-  }
-
-  return randomString;
-}
 
 function pingConnection(req, res) {
   res.status(res.locals.userId ? 200 : 401).end();
@@ -21,7 +11,7 @@ function pingConnection(req, res) {
 async function authenticate(req, res) {
   const { code, wasGonnaStartGame } = req.body;
   try {
-    const discord = getDiscordIdFromToken('authorization_code', code, res)
+    const discord = await getDiscordIdFromToken('authorization_code', code, res);
 
     const [player] = await Player.findOrCreate({
       where: { discord },
@@ -37,8 +27,8 @@ async function authenticate(req, res) {
 
     res.status(200).end();
   }
-  catch (e) {
-    console.log(e);
+  catch (e){
+    console.log(e)
     res.status(500).end();
   }
 }
@@ -105,7 +95,6 @@ async function setProgress(req, res) {
 
 
 module.exports = {
-  generateRandomString,
   pingConnection,
   authenticate,
   getStepForCharacter,
