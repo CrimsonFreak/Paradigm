@@ -1,8 +1,9 @@
+const str = import.meta.env.DISCORD_REDIRECT;
 function Modal_Connection({ character, callback }) {
 
   function discordConnect() {
     localStorage.setItem("wasGonnaStartGame", "/game/" + character);
-    window.location = "https://discord.com/api/oauth2/authorize?client_id=1016363984489820160&response_type=code&redirect_uri=https%3A%2F%2Fparadigm.crimsonfreak.com%2Fauth&scope=identify"
+    window.location = str
   }
 
   return <div className="modal-wrapper">
