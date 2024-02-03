@@ -1,5 +1,4 @@
 const fs = require("fs");
-const axios = require("axios");
 const { Player, Game } = require("./database");
 const { getDiscordIdFromToken } = require("./middlewares");
 
@@ -46,7 +45,7 @@ async function authenticate(req, res) {
 
 function getStepForCharacter(req, res) {
   const choices = require(`../characters/${req.params.character}/data/${req.params.step}.js`);
-  const text = fs.readFileSync(`../characters/${req.params.character}/text/${req.params.step}.md`).toString().split("# SPLIT");
+  const text = fs.readFileSync(`./characters/${req.params.character}/text/${req.params.step}.md`).toString().split("# SPLIT");
   res.send({ choices, text, stepIndex: req.params.step });
 }
 

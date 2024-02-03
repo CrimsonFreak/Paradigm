@@ -3,6 +3,9 @@ const sessions = new BilateralMap();
 const axios = require("axios");
 const { client_id, client_secret } = process.env;
 
+const headers = {
+  "Content-Type": "x-www-form-urlencoded"
+}
 const redirect_uri = process.env.FRONT_URL + "/auth";
 
 async function authenticateUserFromSessionOrRefresh(req, res, next) {
@@ -13,7 +16,7 @@ async function authenticateUserFromSessionOrRefresh(req, res, next) {
   else if (req.cookies?.refresh_token) {
     await getDiscordIdFromToken("refresh_token", req.cookies.refresh_token, res);
   }
-  
+
   next();
 }
 
@@ -25,7 +28,6 @@ function logRoute(req, res, next) {
 async function getDiscordIdFromToken(grant_type, token, res) {
   const data = {
     grant_type,
-    redirect_uri,
     client_id,
     client_secret
   }
@@ -33,7 +35,10 @@ async function getDiscordIdFromToken(grant_type, token, res) {
   if (grant_type == "refresh_token") {
     data.refresh_token = token;
   }
-  else data.code = token;
+  else {
+    data.code = token;
+    data.redirect_uri = redirect_uri;
+  }
 
   const { data: auth_data } = await axios({
     url: "https://discord.com/api/v10/oauth2/token",
@@ -51,13 +56,13 @@ async function getDiscordIdFromToken(grant_type, token, res) {
       "Authorization": "Bearer " + auth_data.access_token
     },
   });
-  res.locals.userId = discordId;
+  res.locals.userId = user_data.id;
 
   const sessionToken = generateRandomString();
   res.cookie("refresh_token", auth_data.refresh_token, { httpOnly: true, secure: true, maxAge: 1000 * 60 * 60 * 24 * 7, sameSite: "strict" });
   res.cookie("session", sessionToken, { httpOnly: true, secure: true, sameSite: "strict" });
 
-  sessions.set(sessionToken, discordId);
+  sessions.set(sessionToken, user_data.id);
 
   return user_data.id;
 }

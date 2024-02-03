@@ -5,14 +5,10 @@ const cors = require("cors");
 const { authenticateUserFromSessionOrRefresh, logRoute } = require("../lib/middlewares");
 const { pingConnection, authenticate, getStepForCharacter, createGame, getGames, getGame, setProgress } = require("../lib/functions");
 
-
-
-
-if (process.env.NODE_ENV == "dev") 
-  app.use(cors({ origin: process.env.FRONT_URL, credentials: true }))
+router.use(cors({ origin: process.env.FRONT_URL, credentials: true }));
 
 router.use(logRoute);
-router.use(authenticateUserFromSessionOrRefresh());
+router.use(authenticateUserFromSessionOrRefresh);
 
 router.get("/connected", pingConnection);
 

@@ -1,6 +1,5 @@
 import axios from "axios";
-import 'dotenv/config';
-const env = process.env;
+const env = { ROOT_URL: "http://localhost:3900" };
 axios.defaults.withCredentials = true;
 
 async function ping() {
