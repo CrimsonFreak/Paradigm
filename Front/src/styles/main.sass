@@ -1,0 +1,291 @@
+html, body
+  margin: 0
+  background-color: #0c0c0c
+  color: white
+  font-family: "Orbitron"
+  height: 100vh
+  width: 100vw
+  overflow: hidden
+
+  button
+    border: none
+    color: white
+    font-family: "Orbitron"
+    cursor: pointer
+    padding: 5px
+    background-color: transparent
+    flex-basis: 45%
+    flex: 1
+    border-left: 3px solid #006d00
+    border-right: 3px solid transparent
+    background-color: transparent
+    color: inherit
+    display: flex
+    gap: 25px
+    align-items: center
+    justify-content: center
+
+    &:focus-visible, &:focus
+      background-color: #202020
+      border: none
+      outline: none
+      border-left: 3px solid #00f700
+      border-right: 3px solid #00f700
+
+    &:hover
+      background-color: #4e4e4e
+      border-left: 3px solid #00f700
+      border-right: 3px solid #00f700
+    &:active
+      background-color: #828282
+
+  .buttons
+    display: flex
+    justify-content: space-around
+    gap: 15px
+
+  #root
+    height: 100vh
+    width: 100vw
+    display: flex
+    flex-direction: column
+    gap: 10px
+    align-items: center
+    overflow: auto
+
+  .head
+    position: relative
+    width: 80%
+    display: flex
+    justify-content: space-evenly
+    padding: 25px
+    height: 150px
+    .logo
+      position: relative
+      height: 100%
+      width: auto
+      &::after
+        content: " "
+        border: 1px solid red
+        position: absolute
+        left: 0
+        bottom: 12px
+        width: 100%
+        height: 20px
+
+  .head-all
+    position: sticky
+    z-index: 5
+    top: 0
+    left: 0
+    width: 100%
+    min-height: 50px
+    display: flex
+    align-items: center
+    justify-content: center
+    gap: 25px
+    background-color: #0c0c0c
+    a
+      padding: 5px 15px
+      text-decoration: none
+      color: #999
+      border-bottom: 3px solid #006d00
+    a:hover, .active
+      border-bottom: 3px solid #00f700
+      color: #ffffff
+
+    .logo
+      border: none
+      position: absolute
+      height: 100%
+      max-width: 50px
+      top: 0
+      left: 0
+      &:hover
+        border-bottom: none
+
+  .head, .head-all
+    .logo
+      img
+        height: 100%
+
+  .shell
+    width: 70%
+    border: 3px solid red
+    border-radius: 2px
+    padding: 15px
+    display: flex
+    flex-direction: column
+    gap: 5px
+    box-shadow: inset 0 0 15px red
+    overflow: auto
+
+  .panels
+    position: relative
+    display: grid
+    grid-template-columns: repeat(3, 1fr)
+    column-gap: 25px
+    width: 70%
+
+    .panel
+      display: flex
+      flex-direction: column
+      justify-content: center
+      align-items: center
+      .info, h2
+        width: 70%
+        text-align: center
+        background-color: #0c0c0c
+      img
+        max-width: 256px
+        max-height: 256px
+
+  .hex
+    position: fixed
+    fit-item: cover
+    img
+      height: 110%
+
+  .splash
+    display: flex
+    flex-direction: column
+    gap: 25px
+
+  .games
+    display: flex
+    flex-direction: column
+    gap: 10px
+    width: 600px
+    .game
+      display: flex
+      gap: 50px
+      align-items: center
+      background-color: #303030
+      padding: 10px
+      border-radius: 5px
+      b, span, button
+        flex-basis: 200px
+
+  .reel
+    display: flex
+    flex-direction: column
+    width: 75%
+    text-align: left
+    font-family: "Roboto"
+    gap: 25px
+    animation: fade-in
+    animation-fill-mode: both
+    animation-delay: .3s
+    animation-duration: 1s
+    padding-bottom: 50px
+
+    .substep
+      background-color: #303030
+      padding: 10px
+      border-radius: 10px
+      gap: 25px
+
+    @keyframes fade-in
+      0%
+        opacity: 0
+      100%
+        opacity: 1
+
+    h4
+      text-decoration: underline
+      margin: 10px 0
+      font-size: 18px
+      color: #90bcff
+      em
+        text-decoration: none
+        font-style: italic
+        color: #fff
+        font-size: 14px
+
+    p
+      padding-left: 10px
+      line-height: 1.75em
+      margin: 5px
+
+    strong
+      color: #dcdbb7
+
+    u
+      font-weight: 700
+      color: #4fff92
+
+    .choice
+      padding-left: 20px
+      display: block
+
+    hr
+      width: 100%
+      margin: 15px 0
+
+  .chars
+    max-width: 90%
+    display: flex
+    gap: 25px
+    justify-content: center
+
+    .char-selector
+      max-width: 50%
+      height: 800px
+      flex-basis: 400px
+      flex: 1
+      border: #377cc0 1px solid
+      border-radius: 5px
+      display: flex
+      flex-direction: column
+      padding: 10px
+      gap: 10px
+      overflow: hidden
+      background-color: #202020
+
+      h3
+        margin: 0
+        align-self: center
+
+      .img-w
+        position: relative
+        height: 50%
+        align-self: center
+        background-color: #3f7ef39a
+        width: 100%
+        display: flex
+        justify-content: center
+        border-radius: 5px
+        img
+          flex-shrink: 1
+          position: relative
+
+      .desc
+        padding: 10px 5px
+        border-top: 1px dashed
+        height: 40%
+        overflow: scroll
+        text-overflow: ellipsis
+        font-size: 12px
+        font-family: "Roboto"
+
+  .modal-wrapper
+    position: fixed
+    z-index: 100
+    top: 0
+    left: 0
+    height: 100vh
+    width: 100vw
+    background-color: #101010d0
+    display: flex
+    justify-content: center
+    align-items: center
+
+    .modal-content
+      padding: 20px
+      width: 600px
+      background-color: #2d2d2d
+      border-radius: 10px
+      border: 1px solid #9c9c9c
+      display: flex
+      flex-direction: column
+      gap: 20px

@@ -1,0 +1,134 @@
+import { useEffect, useState } from "react";
+import { getProgress, getStepForChar, setProgress } from "./scripts/apiCalls";
+
+import Shell from "./Shell";
+import Markdown from "react-markdown";
+
+function Game({ gameId }) {
+  const [reel, setReel] = useState([]);
+  const [path, setPath] = useState([]);
+  const [game, setGame] = useState(null);
+  const [loading, setLoading] = useState(true);
+  const [stepCounter, setStepCounter] = useState(0);
+  const [substepCounter, setSubstepCounter] = useState(0);
+  const [currentStepData, setCurrentStepData] = useState({});
+  const [shellText, setShellText] = useState(["Entrez votre réponse"]);
+
+  const { choices: currentChoices, text: currentTextList, stepIndex: currentStep } = currentStepData;
+
+  useEffect(() => {
+    loadGameProgress();
+    async function loadGameProgress() {
+      if(isNaN(gameId)) {
+        setGame({ character: gameId });
+        return;
+      }
+      const progress = await getProgress(gameId);
+      const promises = progress.path.map((_, i) => getStepForChar(progress.character, i));
+      const resolved = await Promise.all(promises);
+      setReel(resolved.map(({ text, stepIndex }) => ({ text, stepIndex })));
+      setGame(progress);
+      setPath(progress.path);
+      setStepCounter(progress.path.length);
+      setLoading(false);
+    }
+  }, []);
+
+  useEffect(() => {
+
+    if (game) loadNextStep(game.character);
+
+  }, [stepCounter, game]);
+
+  // Scroll to bottom on any change
+  useEffect(() => Array.from(document.getElementsByClassName("substep")).at(-1)?.scrollIntoView());
+
+  async function loadNextStep(character) {
+    setLoading(true);
+    const newStep = await getStepForChar(character, stepCounter);
+    setShellText(["Entrez votre réponse"]);
+    setSubstepCounter(0);
+    setCurrentStepData(newStep);
+    if (currentTextList)
+      setReel(r => [...r, { text: currentTextList, stepIndex: currentStep }]);
+    setLoading(false);
+  }
+
+  function onRightAnswer(answerIndex) {
+    const selectedAns = currentChoices[answerIndex]
+    selectedAns.index = answerIndex;
+    setProgress(game.id, selectedAns);
+    setPath(p => [...p, selectedAns]);
+    setStepCounter(s => s + 1);
+  }
+
+  function onWrongAnswer(answerText) {
+    setShellText([answerText, "Réponse incorrecte"]);
+  }
+
+  function onAnswer(answerText) {
+    // What happens here ?
+    // basically the user can input the answer index (1 based for readability, reason why we decrement it)
+    // OR they can input the actual text of the answer, in which case we have to run a find query.
+    let answerIndex = parseInt(answerText);
+
+    if (isNaN(answerIndex)) answerIndex = currentChoices.findIndex(({ accepts }) => accepts.includes(answerText.toLowerCase()));
+    else answerIndex--;
+
+    const numIsInRange = answerText.length == 1 && !isNaN(answerIndex) && answerIndex - 1 < currentChoices.length;
+
+    if (numIsInRange) onRightAnswer(answerIndex);
+    else onWrongAnswer(answerText);
+  }
+
+  // I thought it'd be more legible with conditions presented like that
+  // But it seems react is kinda bloated whatever you do :surprised_pikachu:
+  // Iterate through reels entrie, then trough every subtext of that reel entry, then trun it to a Substep
+  function Reel() {
+    if (reel.length)
+      return reel.map(({ text: textList }, step) =>
+        textList?.map((t, i) =>
+          <Substep selected={path[step]} text={t} key={step + i} />
+        ));
+  }
+
+  function CurrentStep() {
+    if (!currentTextList) return <div>Chargement ...</div>;
+    else return currentTextList.map((text, i) => {
+      if (i <= substepCounter) return <Substep text={text} choices={currentChoices} key={stepCounter + substepCounter + i} />
+    })
+  }
+
+  function UserInput() {
+    const needChoice = substepCounter == currentTextList?.length - 1;
+
+    if (loading) return <div>Chargement ...</div>;
+    else if (needChoice) return <Shell text={shellText} callback={onAnswer} />
+    else return <div className="buttons">
+      <button className="next" onClick={() => setSubstepCounter(c => c + 1)} tabIndex={0} autoFocus={true}>SUIVANT</button>
+    </div>
+  }
+
+  return <main className="reel">
+    <Reel />
+    <CurrentStep />
+    <UserInput />
+  </main>
+
+}
+
+function Substep({ choices, selected, text }) {
+  return <Markdown
+      className="substep"
+      components={{
+        code() {
+          if (selected) return <span className="choice"><u>Choix</u> : {selected.text}</span>
+          else return choices?.map(({ text }, i) => <span key={i} className="choice"><u>Choix {i + 1} </u> : {text}</span>)
+        }
+      }}
+    >
+      {text}
+    </Markdown>
+}
+
+export default Game;
