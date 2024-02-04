@@ -2,8 +2,8 @@ import Carrack from "./assets/Carrack.png";
 import Corsair from "./assets/Corsair.png";
 import Logo from "./assets/Paradigm_logo.png"
 import Shell from './Shell';
-import fr from "./translations/fr";
-import en from "./translations/en";
+import translation from "./translations";
+
 function Paradigm() {
 
   return (
@@ -13,7 +13,7 @@ function Paradigm() {
         <a className="logo" href="/">
           <img src={Logo} alt="" />
         </a>
-        <Shell text={fr.shell} />
+        <Shell text={translation.shell} />
       </div>
 
       <div className="panels">

@@ -1,3 +1,5 @@
+import translation from "./translations";
+
 const str = import.meta.env.VITE_DISCORD_REDIRECT;
 function Modal_Connection({ character, callback, clear }) {
 
@@ -10,13 +12,13 @@ function Modal_Connection({ character, callback, clear }) {
     <div className="modal-content" onClick={(e) => e.stopPropagation()}>
       <button onClick={() => callback(null)}>
         <img src="/anon.svg" style={{ height: "50px" }} />
-        Jouer en tant qu'invité
+        {translation.connect_guest}
         <br />
-        ( Pas d'enregistrement possible )
+        {translation.connect_no_save}
       </button>
       <button onClick={discordConnect}>
         <img src="/discord.svg" style={{ height: "50px" }} />
-        Se connecter avec discord
+        {translation.connect_discord}
       </button>
     </div>
   </div>

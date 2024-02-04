@@ -1,21 +1,31 @@
 const choices = [
   {
     yields: 0,
-    text: "Titan ( Formation Route )",
+    text: {
+      fr: "Titan ( Formation de croisière )",
+      en: "Titan ( Cruising formation )"
+    },
     accepts: [
       "titan"
     ]
   },
   {
     yields: 0,
-    text: "Patriarche ( Formation Echelon )",
+    text: {
+      fr: "Patriarche ( Formation échelon )",
+      en: "Patriarch ( Echelon formation )",
+    },
     accepts: [
-      "patriarche"
+      "patriarche",
+      "patriarch"
     ]
   },
   {
     yields: 0,
-    text: "Target ( Formation Box )",
+    text: {
+      fr: "Target ( Formation serrée )",
+      en: "Target ( Box formation )",
+    },
     accepts: [
       "target"
     ]

@@ -36,8 +36,10 @@ async function authenticate(req, res) {
 function getStepForCharacter(req, res) {
   const { step, character } = req.params;
   const { choice } = req.query;
-  const pathString = `./characters/${character}/text/${step}`;
-  const choices = require(`.${pathString.replace("text", "data")}.js`);
+  const { lang } = res.locals;
+  const choices = require(`../characters/${character}/data/${step}.js`);
+
+  const pathString = `./characters/${character}/text/${lang}/${step}`;
 
   const commonTextPathBefore = `${pathString}-cb.md`;
   const commonTextPathAfter = `${pathString}-ca.md`;
@@ -55,7 +57,7 @@ function getStepForCharacter(req, res) {
     .split("#### ")
     .map(t => "#### " + t);
   fullText.shift();
-  
+
   res.send({ choices, text: fullText, stepIndex: step });
 }
 

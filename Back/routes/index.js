@@ -2,11 +2,12 @@
 require("dotenv").config();
 const router = require("express").Router();
 const cors = require("cors");
-const { authenticateUserFromSessionOrRefresh, logRoute } = require("../lib/middlewares");
+const { authenticateUserFromSessionOrRefresh, logRoute, language } = require("../lib/middlewares");
 const { pingConnection, authenticate, getStepForCharacter, createGame, getGames, getGame, setProgress, deleteGame } = require("../lib/functions");
 
 router.use(cors({ origin: process.env.FRONT_URL, credentials: true }));
 
+router.use(language);
 router.use(logRoute);
 router.use(authenticateUserFromSessionOrRefresh);
 

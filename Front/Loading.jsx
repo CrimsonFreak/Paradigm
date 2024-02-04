@@ -1,5 +1,6 @@
 import { useEffect } from "react";
 import { useState } from "react"
+import translation from "./src/translations";
 
 function Loading() {
   const [dots, setDots] = useState("");
@@ -11,7 +12,7 @@ function Loading() {
   useEffect(() => {
     setInterval(interval, 500);
   }, [])
-  return <div>Chargement{dots}</div>
+  return <div>{translation.reg_loading}{dots}</div>
 }
 
 export default Loading

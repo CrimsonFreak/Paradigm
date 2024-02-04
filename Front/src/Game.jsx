@@ -4,6 +4,8 @@ import { getProgress, getStepForChar, setProgress } from "./scripts/apiCalls";
 import Shell from "./Shell";
 import Markdown from "react-markdown";
 import Loading from "../Loading";
+import translation from "./translations";
+import axios from "axios";
 
 function Game({ gameId }) {
   const [reel, setReel] = useState([]);
@@ -13,7 +15,7 @@ function Game({ gameId }) {
   const [stepCounter, setStepCounter] = useState(0);
   const [substepCounter, setSubstepCounter] = useState(0);
   const [currentStepData, setCurrentStepData] = useState({});
-  const [shellText, setShellText] = useState(["Entrez votre réponse"]);
+  const [shellText, setShellText] = useState([translation.shell_prompt]);
 
   const { choices: currentChoices, text: currentTextList, stepIndex: currentStep } = currentStepData;
 
@@ -47,7 +49,7 @@ function Game({ gameId }) {
   async function loadNextStep(character) {
     setLoading(true);
     const newStep = await getStepForChar(character, stepCounter, path.at(-1)?.yields || 0);
-    setShellText(["Entrez votre réponse"]);
+    setShellText([translation.shell_prompt]);
     setSubstepCounter(0);
     setCurrentStepData(newStep);
     if (currentTextList)
@@ -64,7 +66,7 @@ function Game({ gameId }) {
   }
 
   function onWrongAnswer(answerText) {
-    setShellText([answerText, "Réponse incorrecte"]);
+    setShellText([answerText, translation.shell_answer_wrong]);
   }
 
   function onAnswer(answerText) {
@@ -108,7 +110,7 @@ function Game({ gameId }) {
     if (loading) return <Loading />;
     else if (needChoice) return <Shell text={shellText} callback={onAnswer} />
     else return <div className="buttons">
-      <button className="next" onClick={() => setSubstepCounter(c => c + 1)} tabIndex={0} autoFocus={true}>SUIVANT</button>
+      <button className="next" onClick={() => setSubstepCounter(c => c + 1)} tabIndex={0} autoFocus={true}>{translation.game_next}</button>
     </div>
   }
 
@@ -125,8 +127,8 @@ function Substep({ choices, selected, text }) {
     className="substep"
     components={{
       code() {
-        if (selected) return <span className="choice"><u>Choix</u> : {selected.text}</span>
-        else return choices?.map(({ text }, i) => <span key={i} className="choice"><u>Choix {i + 1} </u> : {text}</span>)
+        if (selected) return <span className="choice"><u>{translation.game_choice}</u> : {selected.text[axios.defaults.headers.common["X-Locale"]]}</span>
+        else return choices?.map(({ text }, i) => <span key={i} className="choice"><u>{translation.game_choice} {i + 1}</u> : {text[axios.defaults.headers.common["X-Locale"]]}</span>)
       }
     }}
   >

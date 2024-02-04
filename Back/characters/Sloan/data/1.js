@@ -1,7 +1,10 @@
 const choices = [
   {
     yields: 0,
-    text: "Les boucliers",
+    text: {
+      fr: "Les boucliers",
+      en: "The shields"
+    },
     accepts: [
       "boucliers",
       "shields"
@@ -9,14 +12,20 @@ const choices = [
   },
   {
     yields: 1,
-    text: "Les scanners",
+    text: {
+      fr: "Les scanners",
+      en: "The scanners"
+    },
     accepts: [
       "scanners"
     ]
   },
   {
     yields: 2,
-    text: "Les armes",
+    text: {
+      fr: "Les armes",
+      en: "The weapons"
+    },
     accepts: [
       "armes",
       "weapons"

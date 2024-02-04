@@ -1,3 +1,4 @@
+import translation from "./translations";
 
 function Modal_YesNo({ callback, clear, yesText, noText }) {
   return <div className="modal-wrapper" onClick={clear}>
@@ -6,7 +7,7 @@ function Modal_YesNo({ callback, clear, yesText, noText }) {
         {yesText || "Ok"}
       </button>
       <button onClick={clear}>
-        {noText || "Retour"}
+        {noText || translation.menu_back}
       </button>
     </div>
   </div>

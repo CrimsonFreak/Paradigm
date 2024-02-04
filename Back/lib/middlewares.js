@@ -20,6 +20,11 @@ function generateRandomString() {
   return randomString;
 }
 
+function language(req,res, next) {
+  res.locals.lang = req.headers["x-locale"].includes("fr") ? "fr" : "en";
+  next();
+}
+
 async function authenticateUserFromSessionOrRefresh(req, res, next) {
 
   if (req.url.includes("/auth")) {
@@ -93,6 +98,7 @@ async function getDiscordIdFromToken(grant_type, token, res) {
 
 module.exports = {
   logRoute,
+  language,
   getDiscordIdFromToken,
   authenticateUserFromSessionOrRefresh,
 }

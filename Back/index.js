@@ -3,6 +3,7 @@ const app = express();
 const routes = require("./routes");
 const cookieParser = require("cookie-parser");
 
+app.disable("x-powered-by")
 app.use(cookieParser());
 app.use(express.json());
 app.use(express.static("dist"));

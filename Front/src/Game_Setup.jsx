@@ -1,10 +1,9 @@
-
 import ToricImg from "./assets/CharacterOne.png";
 import SloanImg from "./assets/CharacterTwo.png";
 import DamsonImg from "./assets/CharacterThree.png";
-import ToricDesc from "./characters/descriptions/Toric";
-import SloanDesc from "./characters/descriptions/Sloan";
-import DamsonDesc from "./characters/descriptions/Damson";
+import ToricDesc from "./translations/descpriptions/fr/Toric";
+import SloanDesc from "./translations/descpriptions/fr/Sloan";
+import DamsonDesc from "./translations/descpriptions/fr/Damson";
 import { useEffect, useState } from "react";
 import Modal_Connection from "./Modal_Connection";
 import { createGame, getGames, ping, deleteGame } from "./scripts/apiCalls";
@@ -12,6 +11,7 @@ import Game from "./Game";
 import { useSearchParams } from "react-router-dom";
 import Loading from "../Loading";
 import Modal_YesNo from "./Modal_YesNo";
+import translation from "./translations";
 
 function Game_Setup() {
   const [searchParams] = useSearchParams();
@@ -50,14 +50,14 @@ function Game_Setup() {
         {
           games.map(game => <div className="game" key={game.id}>
             <b>{game.character}</b>
-            <span>Avancement: {game.path.length}</span>
+            <span>{translation.game_progress}{game.path.length}</span>
             <button onClick={() => {
               setCurrentGame(game.id);
               setLoadingGame(false);
             }}>Charger</button>
             <button className="del"
               onClick={() => setDel(game.id)}
-            >Supprimer</button>
+            >{translation.game_delete}</button>
           </div>)
         }
         {
@@ -69,11 +69,11 @@ function Game_Setup() {
                 setGames(gs => gs.filter(g => g.id != del));
               }}
             clear={() => setDel(false)}
-            yesText={"Supprimer"}
-            noText={"Ne pas supprimer"}
+            yesText={translation.game_delete}
+            noText={translation.game_dont_delete}
           />
         }
-        <button onClick={() => setMode("")}>Retour</button>
+        <button onClick={() => setMode("")}>{translation.menu_back}</button>
       </div>
     </>
   }
@@ -83,21 +83,21 @@ function Game_Setup() {
       <Character
         name={"Toric Mhiort"}
         pic={ToricImg}
-        desc={<ToricDesc />}
+        desc={<translation.react_description_toric />}
         charState={charState}
         setGameId={setCurrentGame}
       />
       <Character
         name={"Sloan Albajini"}
         pic={SloanImg}
-        desc={<SloanDesc />}
+        desc={<translation.react_description_sloan />}
         charState={charState}
         setGameId={setCurrentGame}
       />
       <Character
         name={"Damson Parks"}
         pic={DamsonImg}
-        desc={<DamsonDesc />}
+        desc={<translation.react_description_damson />}
         charState={charState}
         setGameId={setCurrentGame}
       />
@@ -116,47 +116,10 @@ function Game_Setup() {
 
   function Screen_Splash() {
     return <div className="splash">
-      <h1>La traque de Holden Shift 2</h1>
-      <div className="disclaimer">
-        <h3>Notre Jeu vous propose 3 aventures</h3>
-        <p>
-          Sélectionnez un personnage pour choisir son histoire
-          Vous devrez remplir les objectifs selon la volonté de votre personnage
-          Vos choix auront des impacts sur vos possibilités suivantes mais pas sur l'Histoire proposée.</p>
-        <p>
-          Nous vous demandons de bien lire chaque fiche de personnage avant de vous lancer
-          Aussi, si vous souhaitez comprendre le jeu dans son intégralité, vous devrez terminer
-          les histoires de chacun des personnages pour accéder à l'Histoire complète.</p>
-        <p>
-          Vous disposerez de points de compétences pour vous aiguiller dans vos choix majeurs.
-          La réputation de votre personnage peut aussi avoir des conséquences
-          Elle est affectée par vos choix majeurs et mineurs et peut avoir un impact
-          à un moment donné dans l'histoire de votre personnage.</p>
-        <p>
-          Certains événements devront être réalisé dans Star Citizen pour débloquer la suite des aventures
-          Nous vous conseillons malgré tout de progresser individuellement pour conserver les
-          surprises dés événements rencontrés et vécus dans les 3 histoires.
-        </p>
-        <p>
-          <strong>Vous devez donc disposer d'un accès à Star Citizen par Cloud Imperium. </strong>
-          <strong>Si ce n'est pas le cas, remplissez ce code STAR-S4WD-72D3 en créant un compte RSI </strong>
-          et commencer votre aventure ici: <a href="https://robertsspaceindustries.com">https://robertsspaceindustries.com</a>
-        </p>
-
-        <hr />
-        <p>
-          Cette aventure sera "Difficile", les choix sont importants
-          Plusieurs "Fins" sont à prévoir.
-        </p>
-
-        <p>
-          Nous vous souhaitons une agréable expérience.
-        </p>
-
-        <h4>Calek et Crimson</h4>
-      </div>
-      <button onClick={() => setMode("val-new")}>Nouvelle partie</button>
-      <button onClick={() => setMode("val-load")}>Charger une partie</button>
+      <h1>{translation.game_title}</h1>
+      <translation.react_disclaimer />
+      <button onClick={() => setMode("val-new")}>{translation.menu_new_game}</button>
+      <button onClick={() => setMode("val-load")}>{translation.menu_load_game}</button>
     </div>
   }
 
@@ -198,9 +161,9 @@ function Character({ name, pic, desc, charState, setGameId }) {
       <div className="buttons">
         {
           selectedCharacter == name &&
-          <button onClick={() => setSelectedCharacter(null)}>Retour</button>
+          <button onClick={() => setSelectedCharacter(null)}>{translation.menu_back}</button>
         }
-        <button onClick={onSelect}>Commencer une partie</button>
+        <button onClick={onSelect}>{translation.menu_start_game}</button>
       </div>
     </div>
   )

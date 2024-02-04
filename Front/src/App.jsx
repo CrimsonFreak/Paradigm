@@ -5,6 +5,8 @@ import Paradigm from './Paradigm';
 import Game_Setup from './Game_Setup';
 import { useEffect, useState } from "react";
 import { getUserData } from "./scripts/apiCalls";
+import translation from "./translations";
+import Loading from "../Loading";
 
 function App() {
   const location = useLocation().pathname;
@@ -14,9 +16,9 @@ function App() {
         <a className="logo" href="/">
           <img src={Logo} alt="" />
         </a>
-        <Link to="/" className={location == "/" ? "active" : ""}>Accueil</Link>
-        <Link to="/game" className={location.includes("/game") ? "active" : ""}>Jeu</Link>
-        <Link to="/fleet" className={location == "/fleet" ? "active" : ""}>Flotte</Link>
+        <Link to="/" className={location == "/" ? "active" : ""}>{translation.nav_home}</Link>
+        <Link to="/game" className={location.includes("/game") ? "active" : ""}>{translation.nav_game}</Link>
+        <Link to="/fleet" className={location == "/fleet" ? "active" : ""}>{translation.nav_fleet}</Link>
       </div>
       <Routes>
         <Route path="/" Component={Paradigm} />
@@ -43,8 +45,8 @@ function Auth() {
     localStorage.removeItem("wasGonnaStartGame");
     return <Navigate to={wasGonnaStartGame ? "/game?gameId=": "/"} replace={true} />
   }
-  else if (connected === false) return <main>Connexion...</main>
-  else return <main>Erreur de connexion : {connected}</main>
+  else if (connected === false) return <Loading />
+  else return <main>{translation.error_connection}{connected}</main>
 }
 
 export default App;
