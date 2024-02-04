@@ -1,13 +1,13 @@
 const str = import.meta.env.VITE_DISCORD_REDIRECT;
-function Modal_Connection({ character, callback }) {
+function Modal_Connection({ character, callback, clear }) {
 
   function discordConnect() {
     localStorage.setItem("wasGonnaStartGame", "/game/" + character);
     window.location.href = str
   }
 
-  return <div className="modal-wrapper">
-    <div className="modal-content" >
+  return <div className="modal-wrapper" onClick={clear}>
+    <div className="modal-content" onClick={(e) => e.stopPropagation()}>
       <button onClick={() => callback(null)}>
         <img src="/anon.svg" style={{ height: "50px" }} />
         Jouer en tant qu'invité

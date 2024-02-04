@@ -31,9 +31,9 @@ async function setProgress(gameId, selectedAns) {
   axios.post(VITE_ROOT_URL + "/set-progress", { gameId, selectedAns });
 }
 
-async function getStepForChar(characterFullName, step) {
+async function getStepForChar(characterFullName, step, yields) {
   try {
-    const res = await axios.get(`${VITE_ROOT_URL}/characters/${characterFullName.split(" ")[0]}/${step}`);
+    const res = await axios.get(`${VITE_ROOT_URL}/characters/${characterFullName.split(" ")[0]}/${step}?choice=${yields}`);
     return res.data;
   } catch (e) {
     console.log(e);
@@ -69,6 +69,15 @@ async function createGame(character) {
   }
 }
 
+async function deleteGame(gameId) {
+  try {
+    const res = await axios.post(VITE_ROOT_URL + "/delete-game", { gameId })
+    return res.data;
+  } catch {
+    return null
+  }
+}
+
 export {
   getProgress,
   setProgress,
@@ -76,6 +85,7 @@ export {
   getUserData,
   getGames,
   createGame,
+  deleteGame,
   ping,
   shellCommand
 }

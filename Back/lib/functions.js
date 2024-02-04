@@ -27,16 +27,36 @@ async function authenticate(req, res) {
 
     res.status(200).end();
   }
-  catch (e){
+  catch (e) {
     console.log(e)
     res.status(500).end();
   }
 }
 
 function getStepForCharacter(req, res) {
-  const choices = require(`../characters/${req.params.character}/data/${req.params.step}.js`);
-  const text = fs.readFileSync(`./characters/${req.params.character}/text/${req.params.step}.md`).toString().split("# SPLIT");
-  res.send({ choices, text, stepIndex: req.params.step });
+  const { step, character } = req.params;
+  const { choice } = req.query;
+  const pathString = `./characters/${character}/text/${step}`;
+  const choices = require(`.${pathString.replace("text", "data")}.js`);
+
+  const commonTextPathBefore = `${pathString}-cb.md`;
+  const commonTextPathAfter = `${pathString}-ca.md`;
+  const commonBeforeExists = fs.existsSync(commonTextPathBefore);
+  const commonAfterExists = fs.existsSync(commonTextPathAfter);
+
+  const textBefore = commonBeforeExists ? fs.readFileSync(commonTextPathBefore).toString() : "";
+  const textAfter = commonAfterExists ? fs.readFileSync(commonTextPathAfter).toString() : "";
+
+  console.log(textAfter);
+
+  const actualText = fs.readFileSync(`${pathString}-${choice}.md`).toString();
+
+  const fullText = (textBefore + actualText + textAfter)
+    .split("#### ")
+    .map(t => "#### " + t);
+  fullText.shift();
+  
+  res.send({ choices, text: fullText, stepIndex: step });
 }
 
 async function createGame(req, res) {
@@ -52,6 +72,12 @@ async function createGame(req, res) {
   game.setPlayer(player);
 
   res.status(200).send(game.id.toString());
+}
+
+async function deleteGame(req, res) {
+  const { gameId } = req.body;
+  const deleted = await Game.destroy({ where: { id: gameId } });
+  res.send(deleted.toString());
 }
 
 async function getGames(req, res) {
@@ -71,10 +97,20 @@ async function getGame(req, res) {
 
   if (!game?.path) return res.status(405).end();
 
-  game.path = game.path.map((choiceIndex, stepIndex) => {
-    const choices = require(`./characters/${game.character.split(" ")[0]}/data/${stepIndex}.js`);
-    return choices[choiceIndex];
-  });
+  const numPath = [...game.path];
+  game.path = [];
+  let prevChoice = {};
+
+  for (let stepIndex = 0; stepIndex < numPath.length; stepIndex++) {
+    const choiceIndex = numPath[stepIndex];
+    const prevYields = stepIndex == 0
+      ? 0
+      : prevChoice.yields;
+    console.log(prevChoice)
+    const choices = require(`../characters/${game.character.split(" ")[0]}/data/${stepIndex}.js`);
+    game.path.push(choices[choiceIndex]);
+    prevChoice = choices[choiceIndex];
+  }
 
   res.send(game);
 }
@@ -99,6 +135,7 @@ module.exports = {
   authenticate,
   getStepForCharacter,
   createGame,
+  deleteGame,
   getGames,
   getGame,
   setProgress

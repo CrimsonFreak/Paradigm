@@ -3,7 +3,7 @@ require("dotenv").config();
 const router = require("express").Router();
 const cors = require("cors");
 const { authenticateUserFromSessionOrRefresh, logRoute } = require("../lib/middlewares");
-const { pingConnection, authenticate, getStepForCharacter, createGame, getGames, getGame, setProgress } = require("../lib/functions");
+const { pingConnection, authenticate, getStepForCharacter, createGame, getGames, getGame, setProgress, deleteGame } = require("../lib/functions");
 
 router.use(cors({ origin: process.env.FRONT_URL, credentials: true }));
 
@@ -17,6 +17,7 @@ router.post("/auth", authenticate);
 router.get("/characters/:character/:step", getStepForCharacter);
 
 router.post("/create-game", createGame);
+router.post("/delete-game", deleteGame);
 
 router.post("/get-games", getGames);
 

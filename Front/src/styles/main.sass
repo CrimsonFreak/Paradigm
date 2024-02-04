@@ -178,7 +178,6 @@ html, body
     display: flex
     flex-direction: column
     gap: 10px
-    width: 600px
     .game
       display: flex
       gap: 50px
@@ -186,8 +185,17 @@ html, body
       background-color: #303030
       padding: 10px
       border-radius: 5px
-      b, span, button
-        flex-basis: 200px
+      b, span
+        width: 150px
+        flex-shrink: 0
+      button
+        width: 100px
+        flex-shrink: 0
+
+      .del
+        border-left-color: #b00000
+        &:hover
+          border-color: #f00707
 
   .reel
     display: flex
@@ -294,24 +302,24 @@ html, body
         font-size: 12px
         font-family: "Roboto"
 
-  .modal-wrapper
-    position: fixed
-    z-index: 100
-    top: 0
-    left: 0
-    height: 100vh
-    width: 100vw
-    background-color: #101010d0
-    display: flex
-    justify-content: center
-    align-items: center
+.modal-wrapper
+  position: fixed
+  z-index: 100
+  top: 0
+  left: 0
+  height: 100vh
+  width: 100vw
+  background-color: #101010d0
+  display: flex
+  justify-content: center
+  align-items: center
 
-    .modal-content
-      padding: 20px
-      width: 600px
-      background-color: #2d2d2d
-      border-radius: 10px
-      border: 1px solid #9c9c9c
-      display: flex
-      flex-direction: column
-      gap: 20px
+  .modal-content
+    padding: 20px
+    width: 600px
+    background-color: #2d2d2d
+    border-radius: 10px
+    border: 1px solid #9c9c9c
+    display: flex
+    flex-direction: column
+    gap: 20px

@@ -3,6 +3,7 @@ import { getProgress, getStepForChar, setProgress } from "./scripts/apiCalls";
 
 import Shell from "./Shell";
 import Markdown from "react-markdown";
+import Loading from "../Loading";
 
 function Game({ gameId }) {
   const [reel, setReel] = useState([]);
@@ -19,12 +20,12 @@ function Game({ gameId }) {
   useEffect(() => {
     loadGameProgress();
     async function loadGameProgress() {
-      if(isNaN(gameId)) {
+      if (isNaN(gameId)) {
         setGame({ character: gameId });
         return;
       }
       const progress = await getProgress(gameId);
-      const promises = progress.path.map((_, i) => getStepForChar(progress.character, i));
+      const promises = progress.path.map((choice, i) => getStepForChar(progress.character, i, choice.yields));
       const resolved = await Promise.all(promises);
       setReel(resolved.map(({ text, stepIndex }) => ({ text, stepIndex })));
       setGame(progress);
@@ -45,7 +46,7 @@ function Game({ gameId }) {
 
   async function loadNextStep(character) {
     setLoading(true);
-    const newStep = await getStepForChar(character, stepCounter);
+    const newStep = await getStepForChar(character, stepCounter, path.at(-1).yields);
     setShellText(["Entrez votre réponse"]);
     setSubstepCounter(0);
     setCurrentStepData(newStep);
@@ -72,10 +73,12 @@ function Game({ gameId }) {
     // OR they can input the actual text of the answer, in which case we have to run a find query.
     let answerIndex = parseInt(answerText);
 
+    console.log(answerIndex, answerText)
     if (isNaN(answerIndex)) answerIndex = currentChoices.findIndex(({ accepts }) => accepts.includes(answerText.toLowerCase()));
     else answerIndex--;
 
-    const numIsInRange = answerText.length == 1 && !isNaN(answerIndex) && answerIndex - 1 < currentChoices.length;
+    console.log(answerIndex, answerText)
+    const numIsInRange = !isNaN(answerIndex) && answerIndex - 1 < currentChoices.length;
 
     if (numIsInRange) onRightAnswer(answerIndex);
     else onWrongAnswer(answerText);
@@ -93,7 +96,7 @@ function Game({ gameId }) {
   }
 
   function CurrentStep() {
-    if (!currentTextList) return <div>Chargement ...</div>;
+    if (!currentTextList) return <Loading />;
     else return currentTextList.map((text, i) => {
       if (i <= substepCounter) return <Substep text={text} choices={currentChoices} key={stepCounter + substepCounter + i} />
     })
@@ -102,7 +105,7 @@ function Game({ gameId }) {
   function UserInput() {
     const needChoice = substepCounter == currentTextList?.length - 1;
 
-    if (loading) return <div>Chargement ...</div>;
+    if (loading) return <Loading />;
     else if (needChoice) return <Shell text={shellText} callback={onAnswer} />
     else return <div className="buttons">
       <button className="next" onClick={() => setSubstepCounter(c => c + 1)} tabIndex={0} autoFocus={true}>SUIVANT</button>
@@ -119,16 +122,16 @@ function Game({ gameId }) {
 
 function Substep({ choices, selected, text }) {
   return <Markdown
-      className="substep"
-      components={{
-        code() {
-          if (selected) return <span className="choice"><u>Choix</u> : {selected.text}</span>
-          else return choices?.map(({ text }, i) => <span key={i} className="choice"><u>Choix {i + 1} </u> : {text}</span>)
-        }
-      }}
-    >
-      {text}
-    </Markdown>
+    className="substep"
+    components={{
+      code() {
+        if (selected) return <span className="choice"><u>Choix</u> : {selected.text}</span>
+        else return choices?.map(({ text }, i) => <span key={i} className="choice"><u>Choix {i + 1} </u> : {text}</span>)
+      }
+    }}
+  >
+    {text}
+  </Markdown>
 }
 
 export default Game;

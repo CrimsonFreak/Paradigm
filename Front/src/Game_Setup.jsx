@@ -7,9 +7,11 @@ import SloanDesc from "./characters/descriptions/Sloan";
 import DamsonDesc from "./characters/descriptions/Damson";
 import { useEffect, useState } from "react";
 import Modal_Connection from "./Modal_Connection";
-import { createGame, getGames, ping } from "./scripts/apiCalls";
+import { createGame, getGames, ping, deleteGame } from "./scripts/apiCalls";
 import Game from "./Game";
 import { useSearchParams } from "react-router-dom";
+import Loading from "../Loading";
+import Modal_YesNo from "./Modal_YesNo";
 
 function Game_Setup() {
   const [searchParams] = useSearchParams();
@@ -40,6 +42,7 @@ function Game_Setup() {
   }, [mode])
 
   function Screen_LoadGame() {
+    const [del, setDel] = useState(false);
     return <>
       <div className='bg' />
       <h1>Parties en cours</h1>
@@ -52,7 +55,23 @@ function Game_Setup() {
               setCurrentGame(game.id);
               setLoadingGame(false);
             }}>Charger</button>
+            <button className="del"
+              onClick={() => setDel(game.id)}
+            >Supprimer</button>
           </div>)
+        }
+        {
+          del &&
+          <Modal_YesNo
+            callback={
+              async () => {
+                await deleteGame(del);
+                setGames(gs => gs.filter(g => g.id != del));
+              }}
+            clear={() => setDel(false)}
+            yesText={"Supprimer"}
+            noText={"Ne pas supprimer"}
+          />
         }
         <button onClick={() => setMode("")}>Retour</button>
       </div>
@@ -87,10 +106,10 @@ function Game_Setup() {
 
   function Screen_LoadConnect() {
     return <div>
-      Chargement...
+      <Loading />
       {
         mode.startsWith("s") &&
-        <Modal_Connection callback={() => { setMode("new"); }} character={charState[0]} />
+        <Modal_Connection callback={() => { setMode("new"); }} character={charState[0]} clear={() => setMode("")} />
       }
     </div>
   }
@@ -168,7 +187,7 @@ function Character({ name, pic, desc, charState, setGameId }) {
     }
   }
 
-  if (loading) return <div>Chargement...</div>
+  if (loading) return <Loading />;
   if (!selectedCharacter || selectedCharacter == name) return (
     <div className="char-selector" >
       <h3>{name}</h3>
