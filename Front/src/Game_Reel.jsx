@@ -7,7 +7,7 @@ import Loading from "../Loading";
 import translation from "./translations";
 import axios from "axios";
 
-function Game({ gameId }) {
+function Game_Reel({ gameId }) {
   const [reel, setReel] = useState([]);
   const [path, setPath] = useState([]);
   const [game, setGame] = useState(null);
@@ -136,4 +136,4 @@ function Substep({ choices, selected, text }) {
   </Markdown>
 }
 
-export default Game;
+export default Game_Reel;

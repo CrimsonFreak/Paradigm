@@ -1,17 +1,12 @@
-import ToricImg from "./assets/CharacterOne.png";
-import SloanImg from "./assets/CharacterTwo.png";
-import DamsonImg from "./assets/CharacterThree.png";
-import ToricDesc from "./translations/descpriptions/fr/Toric";
-import SloanDesc from "./translations/descpriptions/fr/Sloan";
-import DamsonDesc from "./translations/descpriptions/fr/Damson";
 import { useEffect, useState } from "react";
 import Modal_Connection from "./Modal_Connection";
 import { createGame, getGames, ping, deleteGame } from "./scripts/apiCalls";
-import Game from "./Game";
+import Game_Reel from "./Game_Reel";
 import { useSearchParams } from "react-router-dom";
 import Loading from "../Loading";
 import Modal_YesNo from "./Modal_YesNo";
 import translation from "./translations";
+import Game_Screen from "./Game_Screen";
 
 function Game_Setup() {
   const [searchParams] = useSearchParams();
@@ -53,7 +48,6 @@ function Game_Setup() {
             <span>{translation.game_progress}{game.path.length}</span>
             <button onClick={() => {
               setCurrentGame(game.id);
-              setLoadingGame(false);
             }}>Charger</button>
             <button className="del"
               onClick={() => setDel(game.id)}
@@ -82,21 +76,21 @@ function Game_Setup() {
     return <main className="chars">
       <Character
         name={"Toric Mhiort"}
-        pic={ToricImg}
+        pic={"/Toric.png"}
         desc={<translation.react_description_toric />}
         charState={charState}
         setGameId={setCurrentGame}
       />
       <Character
         name={"Sloan Albajini"}
-        pic={SloanImg}
+        pic={"Sloan.png"}
         desc={<translation.react_description_sloan />}
         charState={charState}
         setGameId={setCurrentGame}
       />
       <Character
         name={"Damson Parks"}
-        pic={DamsonImg}
+        pic={"/Damson.png"}
         desc={<translation.react_description_damson />}
         charState={charState}
         setGameId={setCurrentGame}
@@ -123,7 +117,7 @@ function Game_Setup() {
     </div>
   }
 
-  if (currentGame) return <Game gameId={currentGame} />
+  if (currentGame) return <Game_Screen gameId={currentGame} />
   else if (mode == "load" && games) return <Screen_LoadGame />
   else if (mode == "new") return <Screen_NewGame />
   else if (mode.includes("val")) return <Screen_LoadConnect />

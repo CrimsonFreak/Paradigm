@@ -1,0 +1,79 @@
+.game-screen
+  position: relative
+  display: flex
+  flex-direction: column-reverse
+  width: 75%
+  height: 75%
+  text-align: left
+  font-family: "Roboto"
+  animation: fade-in
+  animation-fill-mode: both
+  animation-delay: .3s
+  animation-duration: 1s
+
+  .background
+    z-index: -1
+    position: absolute
+    width: 100%
+    top:0
+
+  .player, .avatar
+    z-index: 2
+    position: absolute
+    height: 50%
+    bottom: 0
+
+  .player
+    left: 0
+    transform: translateX(-50%)
+    bottom: 50px
+  
+  .avatar
+    right: 0
+    transform: translateX(50%)
+    bottom: 50px
+
+  .substep
+    border: 1px solid #ccc
+    z-index: 3
+    width: 80%
+    background-color: #303030c5
+    padding: 10px
+    border-radius: 10px
+    height: 200px
+    overflow: auto
+
+  .left
+    align-self: flex-start
+
+  .right
+    align-self: flex-end
+
+  .shell
+    height: 100px
+
+  h4
+    text-decoration: underline
+    margin: 10px 0
+    font-size: 18px
+    color: #90bcff
+    em
+      text-decoration: none
+      font-style: italic
+      color: #fff
+      font-size: 14px
+  p
+    padding-left: 10px
+    line-height: 1.75em
+    margin: 5px
+  strong
+    color: #dcdbb7
+  u
+    font-weight: 700
+    color: #4fff92
+  .choice
+    padding-left: 20px
+    display: block
+  hr
+    width: 100%
+    margin: 15px 0

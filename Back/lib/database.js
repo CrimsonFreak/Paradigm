@@ -13,6 +13,13 @@ async function connect() {
   }
 }
 
+/**
+ * No need for some convoluted structure here
+ * One-to-many relationship from Player to Game and that's it.
+ * The choices and progress of a game are stored in an array (length being the progress, and the values are the choice index for the step at this index.)
+ * So yes, 2 infos are stored in a single value, yay !
+ */
+
 const Player = sequelize.define("Player", {
   discord: {
     type: DataTypes.STRING,
