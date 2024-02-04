@@ -16,10 +16,10 @@ function Game_Screen({ gameId }) {
   const [animDone, setAnimDone] = useState(false);
   const [stepCounter, setStepCounter] = useState(0);
   const [substepCounter, setSubstepCounter] = useState(0);
-  const [currentStepData, setCurrentStepData] = useState({});
+  const [currentStepData, setCurrentStepData] = useState(null);
   const [shellText, setShellText] = useState([translation.shell_prompt]);
 
-  const { choices: currentChoices, text: currentTextList, stepIndex: currentStep } = currentStepData;
+  const { choices: currentChoices, text: currentTextList, stepIndex: currentStep } = currentStepData ?? {};;
   const needChoice = substepCounter == currentTextList?.length - 1;
 
   useEffect(() => {
@@ -43,11 +43,8 @@ function Game_Screen({ gameId }) {
 
   }, [stepCounter, game]);
 
-  // Scroll to bottom on any change
-  useEffect(() => Array.from(document.getElementsByClassName("substep")).at(-1)?.scrollIntoView());
-
   async function loadNextStep(character) {
-
+    if (currentStep == stepCounter) return;
     setLoading(true);
     const newStep = await getStepForChar(character, stepCounter, path.at(-1)?.yields || 0);
     setShellText([translation.shell_prompt]);
@@ -108,11 +105,11 @@ function Game_Screen({ gameId }) {
   }
 
   function CurrentStep() {
-    if (!currentTextList) return <Loading />;
+    if (!currentStepData || Object.values(currentStepData).some(v => isNaN(v) && !v) || !game) return <Loading />;
     const text = currentTextList[substepCounter]
     const textIsPlayer = game.character.split(" ")[0] == text.split("#### ")[1].split(" :")[0];
     const className = textIsPlayer ? " left" : " right";
-    const [writeIn, setWriteIn] = useState("");
+    const [writeIn, setWriteIn] = useState(text + ".");
     const [winInterval, setWinInterval] = useState(null);
 
     useEffect(() => {
@@ -150,33 +147,45 @@ function Game_Screen({ gameId }) {
       else if (alt.toLowerCase() == "avatar") setAvatar(src);
     }
 
+    function p({ children }) {
+      const checnotSpecial = (children, add = "") => (typeof children == "string" && (children.startsWith(add + "!") || children.startsWith(add + "#")));
+      if (
+        checnotSpecial(children) ||
+        Array.isArray(children) && children.some(c => checnotSpecial(c, "\n"))
+      ) return <p>...</p>;
+      else return <p>{children || "..."}</p>
+    }
+
     function autoWrite() {
       const intText = setInterval(() => {
         setWriteIn((alreadyDisplayed) => {
-          const retVal = alreadyDisplayed + text.charAt(alreadyDisplayed.length);
+          if (alreadyDisplayed.length > text.length) return "";
+          const retVal = alreadyDisplayed + text.substring(alreadyDisplayed.length, alreadyDisplayed.length + 2);
           if (retVal.length == text.length) {
             clearInterval(intText);
+            setWinInterval(null);
             return text;
           }
           return retVal;
         });
-      }, 0);
+      }, 20);
       setWinInterval(intText);
+
+      return () => clearInterval(intText)
     }
 
     return <div
       className={"substep " + className}
       onClick={() => {
-        console.log("click")
         clearInterval(winInterval);
         setWinInterval(null);
-        setWriteIn(text)
+        setWriteIn(text);
         if (!winInterval && !needChoice) {
           setSubstepCounter(c => c + 1);
         }
       }}>
       <Markdown
-        components={{ code, img, h4 }}
+        components={{ code, img, h4, p }}
       >
         {writeIn}
       </Markdown>
