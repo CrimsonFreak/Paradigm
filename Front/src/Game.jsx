@@ -46,7 +46,7 @@ function Game({ gameId }) {
 
   async function loadNextStep(character) {
     setLoading(true);
-    const newStep = await getStepForChar(character, stepCounter, path.at(-1).yields);
+    const newStep = await getStepForChar(character, stepCounter, path.at(-1)?.yields || 0);
     setShellText(["Entrez votre réponse"]);
     setSubstepCounter(0);
     setCurrentStepData(newStep);
