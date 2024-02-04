@@ -1,7 +1,5 @@
 import axios from "axios";
 const { VITE_ROOT_URL } = import.meta.env;
-axios.defaults.withCredentials = true;
-axios.defaults.headers.common["X-Locale"] = navigator.language;
 
 console.log(VITE_ROOT_URL)
 

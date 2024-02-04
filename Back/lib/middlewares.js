@@ -1,4 +1,4 @@
-const BilateralMap = require("../lib/bilateral_map");
+const BilateralMap = require("./bilateral_map");
 const sessions = new BilateralMap();
 const axios = require("axios");
 const { client_id, client_secret } = process.env;
@@ -21,7 +21,7 @@ function generateRandomString() {
 }
 
 function language(req,res, next) {
-  res.locals.lang = req.headers["x-locale"].includes("fr") ? "fr" : "en";
+  res.locals.lang = req.headers["X-Locale"]?.includes("fr") ? "fr" : "en";
   next();
 }
 
