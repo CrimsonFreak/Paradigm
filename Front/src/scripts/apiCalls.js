@@ -63,6 +63,7 @@ async function getGames(userId) {
 
 async function createGame(character) {
   try {
+    if(!character) return null;
     const res = await axios.post(VITE_ROOT_URL + "/create-game", { character })
     return res.data;
   } catch {

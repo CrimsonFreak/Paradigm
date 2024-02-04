@@ -13,18 +13,6 @@ async function authenticate(req, res) {
   try {
     const discord = await getDiscordIdFromToken('authorization_code', code, res);
 
-    const [player] = await Player.findOrCreate({
-      where: { discord },
-      defaults: { discord }
-    });
-
-    if (wasGonnaStartGame) {
-      const game = await Game.create({
-        character: wasGonnaStartGame.split("/").at(-1),
-      });
-      game.setPlayer(player);
-    }
-
     res.status(200).end();
   }
   catch (e) {
