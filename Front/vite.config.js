@@ -8,7 +8,8 @@ export default defineConfig({
     rollupOptions: {
       output: {
         dir: "../Back/dist"
-      }
+      },
+      external: ["react-tooltip"]
     }
   }
 })
