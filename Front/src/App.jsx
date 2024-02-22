@@ -7,6 +7,7 @@ import { useEffect, useState } from "react";
 import { getUserData } from "./scripts/apiCalls";
 import translation from "./translations";
 import Loading from "../Loading";
+import Game_Tactics from "./Game_Tactics";
 
 function App() {
   const location = useLocation().pathname;
@@ -18,12 +19,14 @@ function App() {
         </a>
         <Link to="/" className={location == "/" ? "active" : ""}>{translation.nav_home}</Link>
         <Link to="/game" className={location.includes("/game") ? "active" : ""}>{translation.nav_game}</Link>
+        <Link to="/tactics" className={location.includes("/game") ? "active" : ""}>{translation.nav_tactics}</Link>
         <Link to="/fleet" className={location == "/fleet" ? "active" : ""}>{translation.nav_fleet}</Link>
       </div>
       <Routes>
         <Route path="/" Component={Paradigm} />
         <Route path="/auth" Component={Auth} />
         <Route path="/game" Component={Game_Setup} />
+        <Route path="/tactics" Component={Game_Tactics} />
       </Routes>
     </>
   )

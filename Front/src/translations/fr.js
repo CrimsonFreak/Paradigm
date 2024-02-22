@@ -13,6 +13,7 @@ export default {
   nav_home: "Accueil",
   nav_game: "Jeu",
   nav_fleet: "Flotte",
+  nav_tactics: "Tactique",
 
   reg_connection: "Connexion",
   reg_loading: "Chargement",

@@ -1,0 +1,91 @@
+.tactics-wrapper
+  width: 100vw
+  display: flex
+  justify-content: center
+  align-items: center
+  gap: 20px
+  font-family: "Roboto"
+
+  .green
+    color: #37ff7a
+
+  .red
+    color: red
+
+  .selected-info, .item-list
+    align-self: flex-start
+    width: 250px
+    padding: 10px
+    background-color: #333
+    border-radius: 5px
+    display: flex
+    flex-direction: column
+    gap: 5px
+    .actions
+      display: flex
+      gap: 10px
+      flex-wrap: wrap
+      button
+        flex-basis: 100px
+
+    h4 
+      margin: 5px 0
+    .item
+      padding: 5px
+      border: 1px solid #9cbac3
+      border-radius: 2px
+      cursor: pointer
+      &.current
+        border: 2px solid #37ff7a
+      &.selected
+        outline: 2px solid cyan
+      &:hover
+        background-color: #777
+
+  .terrain
+    display: grid
+    grid-template-rows: repeat(10, 50px)
+    grid-template-columns: repeat(10, 50px)
+    background-image: url("https://i0.wp.com/backgroundabstract.com/wp-content/uploads/edd/2021/09/andromeda-galaxy-way-ik-e1656161540628.jpg?resize=1000%2C750&ssl=1")
+    .cell
+      position: relative
+      display: flex
+      justify-content: center
+      align-items: center
+      width: 40px
+      height: 40px
+      background-color: #6ba6ffad
+      border: 1px solid #3b3b3b
+      cursor: pointer
+      &:hover
+        background-color: #6ba6ff
+      
+      img, svg
+        position: absolute
+        width: 35px
+        height: 35px
+
+      .item
+        width: 30px
+        height: 30px
+
+
+      .health-bar
+        background-color: #37ff7a
+        height: 2px
+        position: absolute
+        top: 1px
+        left: 0
+    .selected
+      background-color: #37ff7aad
+      &:hover
+        background-color: #37ff7a
+    .highlight
+      background-color: #ddfc0fad
+      &:hover
+        background-color: #ddfc0f
+
+    .asteroids
+      background-color: #767b81ad
+      &:hover
+        background-color: #767b81

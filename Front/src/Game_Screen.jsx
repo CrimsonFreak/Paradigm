@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { getProgress, getStepForChar, setProgress } from "./scripts/apiCalls";
 
 import Shell from "./Shell";
@@ -125,8 +125,8 @@ function Game_Screen({ gameId }) {
       function blink(t) {
         if (t >= 0) {
           setDisplay(d => !d);
-          setToTime(t => {
-            const nt = t - 30;
+          setToTime(t2 => {
+            const nt = t2 - 30;
             setTimeout(() => blink(nt), nt);
             return nt;
           });
@@ -156,12 +156,14 @@ function Game_Screen({ gameId }) {
       else return <p>{children || "..."}</p>
     }
 
+    console.log(winInterval);
+
     function autoWrite() {
       const intText = setInterval(() => {
         setWriteIn((alreadyDisplayed) => {
           if (alreadyDisplayed.length > text.length) return "";
           const retVal = alreadyDisplayed + text.substring(alreadyDisplayed.length, alreadyDisplayed.length + 2);
-          if (retVal.length == text.length) {
+          if (retVal == text) {
             clearInterval(intText);
             setWinInterval(null);
             return text;
@@ -169,24 +171,24 @@ function Game_Screen({ gameId }) {
           return retVal;
         });
       }, 20);
-      setWinInterval(intText);
 
-      return () => clearInterval(intText)
+      setWinInterval(intText);
+    }
+
+    const onclick = () => {
+      setWriteIn(text);
+      clearInterval(winInterval);
+      setWinInterval(null);
+      if (!winInterval && !needChoice) {
+        setSubstepCounter(c => c + 1);
+      }
     }
 
     return <div
       className={"substep " + className}
-      onClick={() => {
-        clearInterval(winInterval);
-        setWinInterval(null);
-        setWriteIn(text);
-        if (!winInterval && !needChoice) {
-          setSubstepCounter(c => c + 1);
-        }
-      }}>
-      <Markdown
-        components={{ code, img, h4, p }}
-      >
+      onClick={onclick}
+    >
+      <Markdown components={{ code, img, h4, p }}>
         {writeIn}
       </Markdown>
     </div>
