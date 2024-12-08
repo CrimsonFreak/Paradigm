@@ -4,7 +4,7 @@ const sequelize = new Sequelize(process.env.DATABASE_STRING, { logging: false })
 async function connect() {
   try {
     await sequelize.authenticate();
-    console.log('Connection has been established successfully.');
+    console.info('Connection has been established successfully.');
     Player.hasMany(Game);
     Game.belongsTo(Player);
     sequelize.sync();

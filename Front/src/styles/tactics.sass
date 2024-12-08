@@ -1,5 +1,6 @@
 .tactics-wrapper
   width: 100vw
+  height: 800px
   display: flex
   justify-content: center
   align-items: center
@@ -12,7 +13,19 @@
   .red
     color: red
 
-  .selected-info, .item-list
+  .info
+    align-self: flex-start
+    display: flex
+    flex-direction: column
+    gap: 15px
+    height: 100%
+
+  .console
+    flex-basis: 100%
+    flex-grow: 1
+    overflow-y: auto
+
+  .selected-info, .item-list, .console
     align-self: flex-start
     width: 250px
     padding: 10px

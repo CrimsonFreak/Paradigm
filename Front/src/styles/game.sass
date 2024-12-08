@@ -1,0 +1,92 @@
+.splash
+  display: flex
+  flex-direction: column
+  gap: 25px
+  align-items: center
+  font-family: "Roboto"
+  h1
+    margin: 0
+  button
+    width: 400px
+  .disclaimer
+    padding: 10px
+    border-radius: 5px
+    background-color: #303030
+    font-size: 14px
+    width: 75%
+    max-width: 1300px
+    line-height: 1.75em
+    h3, h4
+      text-decoration: underline
+      margin: 0
+.games
+  display: flex
+  flex-direction: column
+  gap: 10px
+  .game
+    display: flex
+    gap: 50px
+    align-items: center
+    background-color: #303030
+    padding: 10px
+    border-radius: 5px
+    b, span
+      width: 150px
+      flex-shrink: 0
+    button
+      width: 100px
+      flex-shrink: 0
+    .del
+      border-left-color: #b00000
+      &:hover
+        border-color: #f00707
+.chars
+  max-width: 90%
+  display: flex
+  gap: 25px
+  justify-content: center
+  flex-wrap: wrap
+  margin: 25px 0
+  .char-selector
+    max-width: 50%
+    height: 800px
+    flex-basis: 300px
+    min-width: 300px
+    flex: 1
+    border: #377cc0 1px solid
+    border-radius: 5px
+    display: flex
+    flex-direction: column
+    padding: 10px
+    gap: 10px
+    overflow: hidden
+    background-color: #202020
+    h3
+      margin: 0
+      align-self: center
+    .img-w
+      position: relative
+      height: 50%
+      align-self: center
+      background-color: #3f7ef39a
+      width: 100%
+      display: flex
+      justify-content: center
+      border-radius: 5px
+      img
+        flex-shrink: 1
+        position: relative
+    .desc
+      padding: 10px 5px
+      border-top: 1px dashed
+      height: 40%
+      overflow: auto
+      text-overflow: ellipsis
+      font-size: 12px
+      font-family: "Roboto"
+.bg
+  position: absolute
+  top: 0
+  left: 0
+  height: 100vh
+  width: 100vw

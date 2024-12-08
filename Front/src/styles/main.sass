@@ -1,14 +1,32 @@
 html, body
   margin: 0
-  background-color: #0c0c0c
+  background-color: #000
   color: white
-  font-family: "Orbitron"
+  font-family: "Bahnschrift"
   height: 100vh
   width: 100vw
   overflow: hidden
 
+  #root
+    height: 100vh
+    width: 100vw
+    display: flex
+    flex-direction: column
+    gap: 10px
+    align-items: center
+    overflow: auto
+
   a
     color: #55d1f7
+
+  main
+    width: 1080px
+    height:1080px
+    display: flex
+    align-items: center
+    gap: 10px
+    flex-direction: column
+    flex-shrink: 0
 
   button
     border: none
@@ -52,219 +70,33 @@ html, body
     justify-content: space-around
     gap: 15px
 
-  #root
-    height: 100vh
-    width: 100vw
-    display: flex
-    flex-direction: column
-    gap: 10px
-    align-items: center
-    overflow: auto
-
-  .head
-    position: relative
-    width: 80%
-    display: flex
-    justify-content: space-evenly
-    padding: 25px
-    height: 150px
-    .logo
-      position: relative
-      height: 100%
-      width: auto
-      &::after
-        content: " "
-        border: 1px solid red
-        position: absolute
-        left: 0
-        bottom: 12px
-        width: 100%
-        height: 20px
-
-  .head-all
-    position: sticky
-    z-index: 5
-    top: 0
-    left: 0
-    width: 100%
-    min-height: 50px
-    display: flex
-    align-items: center
-    justify-content: center
-    gap: 25px
-    background-color: #0c0c0c
-    a
-      padding: 5px 15px
-      text-decoration: none
-      color: #999
-      border-bottom: 3px solid #006d00
-    a:hover, .active
-      border-bottom: 3px solid #00f700
-      color: #ffffff
-
-    .logo
-      border: none
-      position: absolute
-      height: 100%
-      max-width: 50px
-      top: 0
-      left: 0
-      &:hover
-        border-bottom: none
-
-  .head, .head-all
-    .logo
-      img
-        height: 100%
-
-  .shell
-    width: 70%
-    border: 3px solid red
-    border-radius: 2px
-    padding: 15px
-    display: flex
-    flex-direction: column
-    gap: 5px
-    box-shadow: inset 0 0 15px red
-    overflow: auto
-    &::-webkit-scrollbar
-      display: none
-      scrollbar: none
-
-  .panels
-    position: relative
-    display: grid
-    grid-template-columns: repeat(3, 1fr)
-    column-gap: 25px
-    width: 70%
-
-    .panel
-      display: flex
-      flex-direction: column
-      justify-content: center
-      align-items: center
-      .info, h2
-        width: 70%
-        text-align: center
-        background-color: #0c0c0c
-      img
-        max-width: 256px
-        max-height: 256px
-
-  .hex
-    position: fixed
-    fit-item: cover
-    img
-      height: 110%
-
-  .splash
-    display: flex
-    flex-direction: column
-    gap: 25px
-    align-items: center
-    font-family: "Roboto"
-    h1
-      margin: 0
-    button
-      width: 400px
-    .disclaimer
-      padding: 10px
-      border-radius: 5px
-      background-color: #303030
-      font-size: 14px
-      width: 75%
-      max-width: 1300px
-      line-height: 1.75em
-      h3, h4
-        text-decoration: underline
-        margin: 0
-
-  .games
-    display: flex
-    flex-direction: column
-    gap: 10px
-    .game
-      display: flex
-      gap: 50px
-      align-items: center
-      background-color: #303030
-      padding: 10px
-      border-radius: 5px
-      b, span
-        width: 150px
-        flex-shrink: 0
-      button
-        width: 100px
-        flex-shrink: 0
-
-      .del
-        border-left-color: #b00000
-        &:hover
-          border-color: #f00707
-
-  .chars
-    max-width: 90%
-    display: flex
-    gap: 25px
-    justify-content: center
-    flex-wrap: wrap
-    margin: 25px 0
-    .char-selector
-      max-width: 50%
-      height: 800px
-      flex-basis: 300px
-      min-width: 300px
-      flex: 1
-      border: #377cc0 1px solid
-      border-radius: 5px
-      display: flex
-      flex-direction: column
-      padding: 10px
-      gap: 10px
-      overflow: hidden
-      background-color: #202020
-      h3
-        margin: 0
-        align-self: center
-      .img-w
-        position: relative
-        height: 50%
-        align-self: center
-        background-color: #3f7ef39a
-        width: 100%
-        display: flex
-        justify-content: center
-        border-radius: 5px
-        img
-          flex-shrink: 1
-          position: relative
-      .desc
-        padding: 10px 5px
-        border-top: 1px dashed
-        height: 40%
-        overflow: auto
-        text-overflow: ellipsis
-        font-size: 12px
-        font-family: "Roboto"
-
-.modal-wrapper
-  position: fixed
-  z-index: 100
-  top: 0
-  left: 0
-  height: 100vh
-  width: 100vw
-  background-color: #101010d0
+.head
+  position: relative
+  width: 80%
   display: flex
-  justify-content: center
-  align-items: center
+  justify-content: space-evenly
+  padding: 25px
+  height: 150px
 
-  .modal-content
-    padding: 20px
-    width: 600px
-    background-color: #2d2d2d
-    border-radius: 10px
-    border: 1px solid #9c9c9c
-    display: flex
-    flex-direction: column
-    gap: 20px
+.shell
+  width: 70%
+  border: 3px solid red
+  border-radius: 2px
+  padding: 15px
+  display: flex
+  flex-direction: column
+  gap: 5px
+  box-shadow: inset 0 0 15px red
+  overflow: auto
+  &::-webkit-scrollbar
+    display: none
+    scrollbar: none
+
+footer
+  width: 1080px
+  display: flex
+  flex-direction: row-reverse
+  padding: 15px 0
+
+.clickable
+  cursor: pointer
