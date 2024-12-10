@@ -10,10 +10,13 @@ export default {
     "UTILISATEUR NON IDENTIFÉ",
     "VEUILLEZ VOUS IDENTIFIER"
   ],
-  nav_home: "Accueil",
-  nav_game: "Jeu",
-  nav_fleet: "Flotte",
-  nav_tactics: "Tactique",
+  nav_home: "ACCUEIL",
+  nav_game: "JEU",
+  nav_fleet: "FLOTTE",
+  nav_tactics: "SC TACTICS",
+  nav_services: "NOS SERVICES",
+  nav_journal: "JOURNAL",
+  nav_contact: "CONTACT",
 
   reg_connection: "Connexion",
   reg_loading: "Chargement",

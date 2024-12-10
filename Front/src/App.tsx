@@ -4,7 +4,6 @@ import {
   Routes,
   useSearchParams
 } from "react-router-dom";
-import Game_Setup from "./components/game/Game_Setup";
 import { useEffect, useState } from "react";
 import Loading from "./components/Loading";
 import Game_Tactics from "./components/game/Game_Tactics";
@@ -13,6 +12,7 @@ import { getUserData } from "./scripts/api_calls";
 import { Paradigm } from "./components/Paradigm";
 import { Navbar } from "./components/Navbar";
 import FooterImage from "./assets/PIED PAGE.svg"
+import { Services } from "./components/Services";
 
 function App() {
   return (
@@ -21,7 +21,7 @@ function App() {
       <Routes>
         <Route path="/" Component={Paradigm} />
         <Route path="/auth" Component={Auth} />
-        {false && <Route path="/game" Component={Game_Setup} />}
+        <Route path="/services" Component={Services} />
         <Route path="/tactics" Component={Game_Tactics} />
       </Routes>
       <footer>

@@ -16,8 +16,11 @@ export function Navbar() {
           {translation.nav_home}
         </Link>
 
-        <Link to="/game" className={location.includes("/game") ? "active" : ""}>
-          {translation.nav_game}
+        <Link to="/services" className={location.includes("/services") ? "active" : ""}>
+          {translation.nav_services}
+        </Link>
+        <Link to="/journal" className={location.includes("/journal") ? "active" : ""}>
+          {translation.nav_journal}
         </Link>
         <Link
           to="/tactics"
@@ -25,8 +28,8 @@ export function Navbar() {
         >
           {translation.nav_tactics}
         </Link>
-        <Link to="/fleet" className={location == "/fleet" ? "active" : ""}>
-          {translation.nav_fleet}
+        <Link to="/contact" className={location == "/contact" ? "active" : ""}>
+          {translation.nav_contact}
         </Link>
       </div>
     </nav>

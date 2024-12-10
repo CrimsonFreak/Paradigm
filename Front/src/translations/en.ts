@@ -11,10 +11,13 @@ export default {
     "IDENTIFY YOURSELF"
   ],
 
-  nav_home: "Home",
-  nav_game: "Game",
-  nav_fleet: "Fleet",
-  nav_tactics: "Tactics",
+  nav_home: "HOME ",
+  nav_game: "GAME",
+  nav_fleet: "FLEET",
+  nav_tactics: "SC TACTICS",
+  nav_services: "OUR SERVICES",
+  nav_contact: "CONTACT",
+  nav_journal: "JOURNAL",
 
   reg_connection: "Connection",
   reg_loading: "Loading",
