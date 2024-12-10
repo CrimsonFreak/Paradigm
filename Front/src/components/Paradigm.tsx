@@ -4,6 +4,7 @@ import Roles from "../assets/RÔLES.png";
 import Missions from "../assets/MISSIONS.png";
 import Contact from "../assets/BOUTON CONTACT.svg";
 import { useEffect, useState } from "react";
+import { Link } from "react-router-dom";
 
 export function Paradigm({}) {
   
@@ -94,10 +95,12 @@ export function Paradigm({}) {
           <img src={Missions}></img>
         </div>
       </div>
-      <button>
+      <Link to="/services">
+      <button >
         <p>NOS SERVICES</p>
         <img className="clickable" src={Contact}></img>
       </button>
+      </Link>
     </main>
   );
 }

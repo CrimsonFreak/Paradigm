@@ -6,20 +6,28 @@ import translation from "../translations";
 export function Navbar() {
   const location = useLocation().pathname;
   return (
-    <nav className="navbar">
-      <img className="background" src={bg} />
-      <a className="logo" href="/">
-        <img src={Logo} alt="" />
-      </a>
-      <div className="links">
+    <>
+      <div className="header">
+        <img className="background" src={bg} />
+        <a className="logo" href="/">
+          <img src={Logo} alt="" />
+        </a>
+      </div>
+      <nav className="navbar">
         <Link to="/" className={location == "/" ? "active" : ""}>
           {translation.nav_home}
         </Link>
 
-        <Link to="/services" className={location.includes("/services") ? "active" : ""}>
+        <Link
+          to="/services"
+          className={location.includes("/services") ? "active" : ""}
+        >
           {translation.nav_services}
         </Link>
-        <Link to="/journal" className={location.includes("/journal") ? "active" : ""}>
+        <Link
+          to="/journal"
+          className={location.includes("/journal") ? "active" : ""}
+        >
           {translation.nav_journal}
         </Link>
         <Link
@@ -31,7 +39,7 @@ export function Navbar() {
         <Link to="/contact" className={location == "/contact" ? "active" : ""}>
           {translation.nav_contact}
         </Link>
-      </div>
-    </nav>
+      </nav>
+    </>
   );
 }

@@ -1,13 +1,16 @@
 import { useEffect, useState } from "react";
 
 import Exploration from "../assets/EXPLORATION.png";
+import Expedition from "../assets/EXPEDITION.png";
+import Developpment from "../assets/DEVELOPPMENT.png";
 import Attribution from "../assets/ATTRIBUTION.png";
 import Academy from "../assets/SCIENCESACADEMIE 1.png";
 import Noble from "../assets/NBL-TEAM_RED 3.png";
 import Echo from "../assets/ECHO-TEAM_RED 3.png";
 import Contact from "../assets/BOUTON CONTACT.svg";
-import Video from "../assets/TEST.mp4";
+import Video from "../assets/TRAILER PARADIGM.mp4";
 import Logo from "../assets/ParaLOGO_1 1.svg";
+import { Link } from "react-router-dom";
 export function Services() {
   const [isExpanded, setIsExpanded] = useState(false);
 
@@ -22,7 +25,7 @@ export function Services() {
   return (
     <main className="presentation">
       <video controls poster={Logo}>
-      <source src={Video} type="video/mp4"/>
+        <source src={Video} type="video/mp4" />
       </video>
       <div className="attribution">
         <img src={Attribution} alt="" className="background" />
@@ -46,7 +49,7 @@ export function Services() {
           <img src={Noble} />
           <img src={Academy} />
         </h2>
-        <img src={Exploration} alt="" className="icon" />
+        <img src={Expedition} alt="" className="icon" />
         <div className={`text ${isExpanded ? "expanded" : ""}`}>
           <p>RECHERCHE /</p>
           <p>RECUPERATION /</p>
@@ -62,7 +65,7 @@ export function Services() {
           DEVELOPPEMENT
           <img src={Echo} />
         </h2>
-        <img src={Exploration} alt="" className="icon" />
+        <img src={Developpment} alt="" className="icon" />
         <div className={`text ${isExpanded ? "expanded" : ""}`}>
           <p>CRAFTING /</p>
           <p>BUILDING /</p>
@@ -70,10 +73,12 @@ export function Services() {
           <p>ACCOMPAGNEMENT /</p>
         </div>
       </div>
-      <button>
-        <p>NOUS CONTACTER</p>
-        <img className="clickable" src={Contact}></img>
-      </button>
+      <Link to="/contact">
+        <button>
+          <p>NOUS CONTACTER</p>
+          <img className="clickable" src={Contact}></img>
+        </button>
+      </Link>
     </main>
   );
 }

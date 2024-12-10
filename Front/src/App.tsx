@@ -13,6 +13,7 @@ import { Paradigm } from "./components/Paradigm";
 import { Navbar } from "./components/Navbar";
 import FooterImage from "./assets/PIED PAGE.svg"
 import { Services } from "./components/Services";
+import { Journal } from "./components/Journal";
 
 function App() {
   return (
@@ -22,6 +23,7 @@ function App() {
         <Route path="/" Component={Paradigm} />
         <Route path="/auth" Component={Auth} />
         <Route path="/services" Component={Services} />
+        <Route path="/journal" Component={Journal} />
         <Route path="/tactics" Component={Game_Tactics} />
       </Routes>
       <footer>
