@@ -11,6 +11,7 @@ import Contact from "../assets/BOUTON CONTACT.svg";
 import Video from "../assets/TRAILER PARADIGM.mp4";
 import Logo from "../assets/ParaLOGO_1 1.svg";
 import { Link } from "react-router-dom";
+import { AnimatedText } from "./AnimatedText";
 export function Services() {
   const [isExpanded, setIsExpanded] = useState(false);
 
@@ -36,10 +37,10 @@ export function Services() {
         </h2>
         <img src={Exploration} alt="" className="icon" />
         <div className={`text ${isExpanded ? "expanded" : ""}`}>
-          <p>SCIENCES /</p>
-          <p>DECOUVERTES /</p>
-          <p>TERRES INCONNUES /</p>
-          <p>POINTS D'INTERÊT /</p>
+          <AnimatedText text = "SCIENCES" offset={0}/>
+          <AnimatedText text = "DÉCOUVERTES" offset={500}/>
+          <AnimatedText text = "TERRES INCONNUES" offset={1000}/>
+          <AnimatedText text = "POINTS D'INTERÊT" offset={1500}/>
         </div>
       </div>
       <div className="attribution">
@@ -51,26 +52,26 @@ export function Services() {
         </h2>
         <img src={Expedition} alt="" className="icon" />
         <div className={`text ${isExpanded ? "expanded" : ""}`}>
-          <p>RECHERCHE /</p>
-          <p>RECUPERATION /</p>
-          <p>RENSEIGNEMENT /</p>
-          <p>TRANSPORT /</p>
-          <p>ESCORTE /</p>
-          <p>ASSISTANCE EN DANGER /</p>
+          <AnimatedText text = "RECHERCHE" offset={2000}/>
+          <AnimatedText text = "RÉCUPÉRATION" offset={2500}/>
+          <AnimatedText text = "RENSEIGNEMENT" offset={3000}/>
+          <AnimatedText text = "TRANSPORT" offset={3500}/>
+          <AnimatedText text = "ESCORTE" offset={4000}/>
+          <AnimatedText text = "ASSISTANCE EN DANGER" offset={4500}/>
         </div>
       </div>
       <div className="attribution">
         <img src={Attribution} alt="" className="background" />
         <h2>
-          DEVELOPPEMENT
+          DÉVELOPPEMENT
           <img src={Echo} />
         </h2>
         <img src={Developpment} alt="" className="icon" />
         <div className={`text ${isExpanded ? "expanded" : ""}`}>
-          <p>CRAFTING /</p>
-          <p>BUILDING /</p>
-          <p>RESSOURCES /</p>
-          <p>ACCOMPAGNEMENT /</p>
+          <AnimatedText text = "CRAFTING" offset={5000}/>
+          <AnimatedText text = "BUILDING" offset={5500}/>
+          <AnimatedText text = "RESSOURCES" offset={6000}/>
+          <AnimatedText text = "ACCOMPAGNEMENT" offset={6500}/>
         </div>
       </div>
       <Link to="/contact">
