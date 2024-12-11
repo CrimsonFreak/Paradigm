@@ -21,7 +21,7 @@ export function Home({}) {
   return (
     <main className="para-border presentation">
       <div
-        className="attribution"
+        className="attribution big"
       >
         <img src={Attribution} alt="" className="background" />
         <h2>Cpt. SHIFT</h2>
