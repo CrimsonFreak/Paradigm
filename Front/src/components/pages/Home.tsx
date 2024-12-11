@@ -21,7 +21,7 @@ export function Home({}) {
   return (
     <main className="para-border presentation">
       <div
-        className="attribution link"
+        className="attribution"
         onClick={() => window.open("https://discord.gg/HAsWD5ayYg", "_blank")}
       >
         <img src={Attribution} alt="" className="background" />
