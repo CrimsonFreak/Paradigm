@@ -118,6 +118,7 @@
         background-color: #37ff7a
     .turn
       .item
+        animation: blink 1s infinite forwards
         path
           stroke: cyan
     .highlight
@@ -129,3 +130,11 @@
       background-color: #767b81ad
       &:hover
         background-color: #767b81
+
+  @keyframes blink
+    0%
+      opacity: 0
+    50%
+      opacity: 1
+    100%
+      opacity: 0

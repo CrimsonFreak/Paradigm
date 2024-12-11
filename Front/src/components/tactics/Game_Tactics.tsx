@@ -43,10 +43,10 @@ function Game_Tactics() {
   // The indices of the cells highlighted (for range visualization purposes)
   const [highlightedCells, setHightlightedCells] = useState<number[]>([]);
 
-  // Is the help modal currently on 
+  // Is the help modal currently on
   const [help, setHelp] = useState(false);
 
-  // The actual selected cell object 
+  // The actual selected cell object
   const selCell = grid.cells[selectedCell];
 
   useEffect(onStart, [grid]);
@@ -87,11 +87,12 @@ function Game_Tactics() {
 
   function onTurnChange() {
     const ship = ships[itemTurn];
-    console.log(ship);
     if (ship?.isPlayer && ship.health > 0) onSelect(ship);
     else {
-      ship?.AIExecute();
-      setItemTurn(getNextShip);
+      setTimeout(() => {
+        ship?.AIExecute();
+        setItemTurn(getNextShip);
+      }, 4000);
     }
   }
 
@@ -110,6 +111,7 @@ function Game_Tactics() {
   }
 
   // Actions
+
   function resetDisplay() {
     setAction(TacticAction.Move);
     setSelectedShip(undefined);
@@ -145,9 +147,15 @@ function Game_Tactics() {
   function endTurn() {
     if (!selectedShip) return;
     selectedShip?.terrainDamage();
+    setShips(
+      ships.filter((e) => {
+        if (e.health <= 0) {
+          e.cell.ship = undefined;
+          return false;
+        } else return true;
+      })
+    );
     if (selectedShip.health <= 0) {
-      setShips(ships.filter((e) => e != selectedShip));
-      selectedShip.cell.ship = undefined;
     }
     setItemTurn(getNextShip);
   }
