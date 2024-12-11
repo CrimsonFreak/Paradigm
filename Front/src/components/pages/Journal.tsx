@@ -1,9 +1,9 @@
-import Border from "../assets/JOURNAL BORDER.png";
+import Border from "../../assets/JOURNAL BORDER.png";
 import { useEffect, useRef, useState } from "react";
 import {
   JournalEntry,
   JournalEntries,
-} from "../translations/journal/fr/entries";
+} from "../../translations/journal/fr/entries";
 
 export function Journal() {
   return (

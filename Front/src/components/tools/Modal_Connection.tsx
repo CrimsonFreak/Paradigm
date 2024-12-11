@@ -1,4 +1,4 @@
-import translation from "../translations";
+import translation from "../../translations";
 
 const str = import.meta.env.VITE_DISCORD_REDIRECT;
 function Modal_Connection({ character, callback, clear }: any) {

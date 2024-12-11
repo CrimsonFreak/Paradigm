@@ -5,8 +5,10 @@
   justify-content: center
   align-items: center
   gap: 20px
-  font-family: "Roboto"
+  font-family: "Bahnschrift"
 
+  h3
+    margin: 5px
   .green
     color: #37ff7a
 
@@ -29,7 +31,7 @@
     align-self: flex-start
     width: 250px
     padding: 10px
-    background-color: #333
+    background-color: #1c1c1c
     border-radius: 5px
     display: flex
     flex-direction: column
@@ -39,9 +41,20 @@
       gap: 10px
       flex-wrap: wrap
       button
+        border-radius: 5px
+        border: 1px solid
+        padding: 5px 10px
+        height: auto
+        width: auto
         flex-basis: 100px
+        background-color: #424242
+        &.selected
+          background-color: #737373
+          text-decoration: none
+          color: white
+          border-color: #a9bac3
 
-    h4 
+    h4
       margin: 5px 0
     .item
       padding: 5px
@@ -72,7 +85,7 @@
       cursor: pointer
       &:hover
         background-color: #6ba6ff
-      
+
       img, svg
         position: absolute
         width: 35px
@@ -81,7 +94,6 @@
       .item
         width: 30px
         height: 30px
-
 
       .health-bar
         background-color: #37ff7a
@@ -93,6 +105,10 @@
       background-color: #37ff7aad
       &:hover
         background-color: #37ff7a
+    .turn
+      .item
+        path
+          stroke: cyan
     .highlight
       background-color: #ddfc0fad
       &:hover

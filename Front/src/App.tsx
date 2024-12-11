@@ -5,26 +5,27 @@ import {
   useSearchParams
 } from "react-router-dom";
 import { useEffect, useState } from "react";
-import Loading from "./components/Loading";
-import Game_Tactics from "./components/game/Game_Tactics";
 import translation from "./translations";
-import { getUserData } from "./scripts/api_calls";
-import { Paradigm } from "./components/Paradigm";
-import { Navbar } from "./components/Navbar";
 import FooterImage from "./assets/PIED PAGE.svg"
-import { Services } from "./components/Services";
-import { Journal } from "./components/Journal";
+import { Navbar, Home, Services, Journal} from "./components";
+import Game_Tactics from "./components/tactics/Game_Tactics";
+import { getUserData } from "./scripts";
+import Loading from "./components/tools/Loading";
+import { Workshop } from "./components/pages/Workshop";
+import { Contact } from "./components/pages/Contact";
 
 function App() {
   return (
     <>
       <Navbar />
       <Routes>
-        <Route path="/" Component={Paradigm} />
+        <Route path="/" Component={Home} />
         <Route path="/auth" Component={Auth} />
         <Route path="/services" Component={Services} />
         <Route path="/journal" Component={Journal} />
         <Route path="/tactics" Component={Game_Tactics} />
+        <Route path="/workshop" Component={Workshop} />
+        <Route path="/contact" Component={Contact} />
       </Routes>
       <footer>
         <img src={FooterImage}></img>

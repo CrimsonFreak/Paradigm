@@ -4,7 +4,7 @@ import { createGame, getGames, ping, deleteGame } from "../../scripts/api_calls"
 import Game_Reel from "./Game_Reel";
 import { useSearchParams } from "react-router-dom";
 import Loading from "../Loading";
-import Modal_YesNo from "./Modal_YesNo";
+import Modal_YesNo from "../tools/Modal_YesNo";
 import translation from "../../translations";
 import Game_Screen from "./Game_Screen";
 

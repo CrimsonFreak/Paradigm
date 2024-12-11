@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useState } from "react";
 import { getProgress, getStepForChar, setProgress } from "../../scripts/api_calls";
 
-import Shell from "../Shell";
+import Shell from "../tools/Shell";
 import Markdown from "react-markdown";
 import Loading from "../Loading";
 import translation from "../../translations";

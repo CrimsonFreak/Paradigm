@@ -1,6 +1,6 @@
 import { useEffect } from "react";
 import { useState } from "react"
-import translation from "../translations";
+import translation from "../../translations";
 
 function Loading() {
   const [dots, setDots] = useState("");

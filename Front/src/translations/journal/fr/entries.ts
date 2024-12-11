@@ -12,13 +12,13 @@ export const JournalEntries: JournalEntry[] = [
     title: "LE FLÉAU DU COLIBRI",
     image: Colibri,
     texts: [
-      `Le pilote du F7C-R, XXXXXXXXXXXXX , informe NOBLE 3 de l'accès
-        sécurisé à PYRO IV. Le “SOLOMON”, dirigé par le Capitaine SHIFT, fait
+      `Le pilote du F7C-R, XXXXXXXXXXXXX, informe NOBLE 3 de l'accès
+        sécurisé à PYRO IV. Le "SOLOMON", dirigé par le Capitaine SHIFT, fait
         route vers la planète afin d'y recueillir un maximum de données et
         remplir la mission alors confiée par XXXXXXXXXXXXX quatre jours plus
         tôt.`,
       `Pourtant, rien ne va se passer comme prévu, le radar du
-          “SOLOMON” détecte d'étranges anomalies cartographiques juste avant
+          "SOLOMON" détecte d'étranges anomalies cartographiques juste avant
           d'arriver sur PYRO IV, à quelques millions de kilomètres seulement de
           son objectif. En effet, les instruments de bord ont enregistré une
           activité inhabituelle dans le calcul de distance des astres du
@@ -36,7 +36,7 @@ export const JournalEntries: JournalEntry[] = [
           qui ne pouvaient pas exister auparavant sur ce type d'astéroide étudié
           dans la région de PYRO IV. Cette découverte allait pousser les équipes
           de PARADIGM à en apprendre plus sur le comportement de ce qu'ils
-          appelleraient désormais le “Colibri”.
+          appelleraient désormais le "Colibri".
         `,
       `
         Lors d'un test annexe sur les matières récupérables dans le
@@ -44,11 +44,11 @@ export const JournalEntries: JournalEntry[] = [
           de Quantanium, et l'effet ne se fit pas attendre. l'équipe PARADIGM
           n'eut d'autre choix que d'isoler le composant qu'il venait de
           produire, qui s'attaquait au Quantanium pour le réduire en cendres,
-          “comme déchargé de toute énergie, vidé de son âme”, dirait plus tard
+          "comme déchargé de toute énergie, vidé de son âme", dirait plus tard
           le Capitaine SHIFT à des journalistes de XXXXXXXXX.
         `,
       `
-        Ainsi est né, le “Fléau du Colibri”, encore très secret
+        Ainsi est né, le "Fléau du Colibri", encore très secret
           aujourd'hui, mais très difficile à étudier vu les circonstances
           requises pour le développer et le rendre accessible.
         `,
@@ -57,11 +57,11 @@ export const JournalEntries: JournalEntry[] = [
   {
     title: "TRANSFERT SOUS TENSION",
     image: Tension,
-    texts: []
+    texts: ["À VENIR"]
   },
   {
     title: "L'ÉROSION CUMULABLE",
     image: Erosion,
-    texts: []
+    texts: ["À VENIR"]
   }
 ];

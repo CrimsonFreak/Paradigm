@@ -18,6 +18,7 @@ export default {
   nav_services: "OUR SERVICES",
   nav_contact: "CONTACT",
   nav_journal: "JOURNAL",
+  nav_workshop: "WORKSHOP",
 
   reg_connection: "Connection",
   reg_loading: "Loading",

@@ -1,7 +1,8 @@
-import Logo from "../assets/logo_main.svg";
-import bg from "../assets/navbar_bg.png";
+import Logo from "../../assets/logo_main.svg";
+import NavbarImg from "../../assets/NAVBAR.png"
+import bg from "../../assets/navbar_bg.png";
 import { Link, useLocation } from "react-router-dom";
-import translation from "../translations";
+import translation from "../../translations";
 
 export function Navbar() {
   const location = useLocation().pathname;
@@ -14,6 +15,7 @@ export function Navbar() {
         </a>
       </div>
       <nav className="navbar">
+        <img src={NavbarImg} alt="" />
         <Link to="/" className={location == "/" ? "active" : ""}>
           {translation.nav_home}
         </Link>
@@ -29,6 +31,12 @@ export function Navbar() {
           className={location.includes("/journal") ? "active" : ""}
         >
           {translation.nav_journal}
+        </Link>
+        <Link
+          to="/workshop"
+          className={location.includes("/workshop") ? "active" : ""}
+        >
+          {translation.nav_workshop}
         </Link>
         <Link
           to="/tactics"

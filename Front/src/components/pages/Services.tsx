@@ -1,17 +1,17 @@
 import { useEffect, useState } from "react";
 
-import Exploration from "../assets/EXPLORATION.png";
-import Expedition from "../assets/EXPEDITION.png";
-import Developpment from "../assets/DEVELOPPMENT.png";
-import Attribution from "../assets/ATTRIBUTION.png";
-import Academy from "../assets/SCIENCESACADEMIE 1.png";
-import Noble from "../assets/NBL-TEAM_RED 3.png";
-import Echo from "../assets/ECHO-TEAM_RED 3.png";
-import Contact from "../assets/BOUTON CONTACT.svg";
-import Video from "../assets/TRAILER PARADIGM.mp4";
-import Logo from "../assets/ParaLOGO_1 1.svg";
+import Exploration from "../../assets/EXPLORATION.png";
+import Expedition from "../../assets/EXPEDITION.png";
+import Developpment from "../../assets/DEVELOPPMENT.png";
+import Attribution from "../../assets/ATTRIBUTION.png";
+import Academy from "../../assets/SCIENCESACADEMIE 1.png";
+import Noble from "../../assets/NBL-TEAM_RED 3.png";
+import Echo from "../../assets/ECHO-TEAM_RED 3.png";
+import Contact from "../../assets/BOUTON CONTACT.svg";
+import Video from "../../assets/TRAILER PARADIGM.mp4";
+import Logo from "../../assets/ParaLOGO_1 1.svg";
 import { Link } from "react-router-dom";
-import { AnimatedText } from "./AnimatedText";
+import { AnimatedText } from "../tools/AnimatedText";
 export function Services() {
   const [isExpanded, setIsExpanded] = useState(false);
 

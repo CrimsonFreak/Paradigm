@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { shellCommand } from "../scripts/api_calls";
+import { shellCommand } from "../../scripts/api_calls";
 
 function Shell({ text, callback }: { text: string[], callback?: (text: string) => void }) {
   const [displayCaret, setDisplayCaret] = useState(true);
