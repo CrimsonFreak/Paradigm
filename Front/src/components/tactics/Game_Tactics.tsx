@@ -15,6 +15,7 @@ import {
   ShipOnGrid,
   TerrainInfo,
 } from "./Utils.tsx";
+import { Modal_Help } from "./Modal_Help.tsx";
 
 function Game_Tactics({}) {
   const [ships, setShips] = useState<TacticsShip[]>([]);
@@ -24,14 +25,14 @@ function Game_Tactics({}) {
   const [selectedShip, setSelectedShip] = useState<TacticsShip | undefined>();
   const [selectedCell, setSelectedCell] = useState(0);
   const [highlightedCells, setHightlightedCells] = useState<number[]>([]);
+  const [help, setHelp] = useState(false);
   const selCell = grid.cells[selectedCell];
 
-  
-  useEffect(start, [grid]);
-  useEffect(selectionChange, [action, selectedShip]);
-  useEffect(turnChange, [itemTurn]);
+  useEffect(onStart, [grid]);
+  useEffect(onSelectionChange, [action, selectedShip]);
+  useEffect(onTurnChange, [itemTurn]);
 
-  function start() {
+  function onStart() {
     const data = ShipsData[Ships.Arrow];
     setShips(
       [
@@ -44,13 +45,13 @@ function Game_Tactics({}) {
     setItemTurn(0);
   }
 
-  function selectionChange() {
+  function onSelectionChange() {
     if (!action || !selectedShip?.isPlayer || ships[itemTurn] != selectedShip)
       return;
 
     function callback(cell: Cell) {
       return (
-        (action == TacticAction.Move && !!cell.item) ||
+        (action == TacticAction.Move && !!cell.ship) ||
         (action == TacticAction.Missiles && cell.terrain?.name == "asteroids")
       );
     }
@@ -58,27 +59,32 @@ function Game_Tactics({}) {
     if (selectedShip) {
       const index = grid.getIndex(selectedShip.x, selectedShip.y);
       highlight(index, selectedShip.ranges[action], callback);
-      setSelectedCell(index);
+      setSelectedCell(() => index);
     }
   }
 
-  function turnChange() {
+  function onTurnChange() {
     const ship = ships[itemTurn];
     console.log(ship);
-    if (ship?.isPlayer && ship.health > 0) select(ship);
+    if (ship?.isPlayer && ship.health > 0) onSelect(ship);
     else {
       ship?.AIExecute();
-      setItemTurn(nextItem);
+      setItemTurn(getNextShip);
     }
   }
 
-  function nextItem(i: number) {
-    return i >= ships.length - 1 ? 0 : i + 1;
-  }
-
-  function select(ship: TacticsShip) {
+  function onSelect(ship: TacticsShip) {
     if (ship != selectedShip) resetDisplay();
     setSelectedShip(ship);
+  }
+
+  function onCellClick(index: number) {
+    setSelectedCell(index);
+    const cellData = grid.cells[index];
+    if (selectedShip && highlightedCells.includes(index))
+      return execAction(index);
+    if (cellData.ship) onSelect(cellData.ship);
+    else resetDisplay();
   }
 
   function resetDisplay() {
@@ -109,23 +115,18 @@ function Game_Tactics({}) {
     endTurn();
   }
 
+  function getNextShip(i: number) {
+    return i >= ships.length - 1 ? 0 : i + 1;
+  }
+
   function endTurn() {
     if (!selectedShip) return;
     selectedShip?.terrainDamage();
     if (selectedShip.health <= 0) {
       setShips(ships.filter((e) => e != selectedShip));
-      selectedShip.cell.item = undefined;
+      selectedShip.cell.ship = undefined;
     }
-    setItemTurn(nextItem);
-  }
-
-  function onCellClick(index: number) {
-    setSelectedCell(index);
-    const cellData = grid.cells[index];
-    if (selectedShip && highlightedCells.includes(index))
-      return execAction(index);
-    if (cellData.item) select(cellData.item);
-    else resetDisplay();
+    setItemTurn(getNextShip);
   }
 
   function Board() {
@@ -153,7 +154,7 @@ function Game_Tactics({}) {
               {...(content.tooltipData as any)}
             >
               {content.terrain?.icon && <img src={content.terrain.icon} />}
-              <ShipOnGrid ship={content.item} />
+              <ShipOnGrid ship={content.ship} />
             </div>
           );
         })}
@@ -182,9 +183,10 @@ function Game_Tactics({}) {
   function CellInfo() {
     return (
       <div className="selected-info">
+        <button onClick={() => setHelp(true)}>Help</button>
         <TerrainInfo terrain={selCell?.terrain} />
         <ShipInfo item={selectedShip} />
-        {ships && selCell?.item == ships[itemTurn] && (
+        {ships && selCell?.ship == ships[itemTurn] && (
           <>
             <h4>ACTIONS</h4>
             <div className="actions">
@@ -223,6 +225,7 @@ function Game_Tactics({}) {
           <TerrainInfo terrain={JSON.parse(content as string)} />
         )}
       />
+      {help && <Modal_Help clean={() => setHelp(false)} />}
     </div>
   );
 }

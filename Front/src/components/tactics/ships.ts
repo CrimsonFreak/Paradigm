@@ -140,17 +140,17 @@ export class TacticsShip {
       () => false
     );
     const targetIndex = cellsShoot.find(
-      (c) => this.grid.cells[c].item?.isPlayer
+      (c) => this.grid.cells[c].ship?.isPlayer
     ) as number;
     if (!isNaN(targetIndex) && r < this.health / this.maxHealth) {
-      const target = this.grid.cells[targetIndex].item;
+      const target = this.grid.cells[targetIndex].ship;
       target?.shootAt(this.data.attack);
     } else {
       const cellsMove = this.grid.getCellsInRange(
         x,
         y,
         ranges[TacticAction.Move],
-        (cell) => !!cell.item
+        (cell) => !!cell.ship
       );
       const c = this.grid.getCoords(
         cellsMove[Math.floor(Math.random() * cellsMove.length)]

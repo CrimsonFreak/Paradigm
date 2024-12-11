@@ -4,7 +4,6 @@ import Youtube from "../../assets/YOUTUBE.png";
 import YoutubeBg from "../../assets/YOUTUBE BG.png";
 import SpectrumBg from "../../assets/SPECTRUM BG.png";
 import DiscordBg from "../../assets/DISCORD BG.png";
-import Attribution from "../../assets/ATTRIBUTION.png";
 
 export function Contact() {
   return (

@@ -25,7 +25,7 @@ export const Terrains: Record<string, TerrainData> = {
 
 export class Cell {
   terrain: TerrainData;
-  item?: TacticsShip;
+  ship?: TacticsShip;
 
   constructor(terrain?: TerrainData) {
     if (terrain) {

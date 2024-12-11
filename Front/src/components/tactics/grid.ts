@@ -20,12 +20,12 @@ export class Grid {
   getIndex = (x: number, y: number) => x + this.w * y;
   getCoords = (i: number) => ({ x: i % this.w, y: Math.floor(i / this.w) });
   getCell = (x: number, y: number) => this.cells[x + this.w * y];
-  getItem = (x: number, y: number) => this.cells[x + this.w * y].item;
+  getItem = (x: number, y: number) => this.cells[x + this.w * y].ship;
   getTerrain = (x: number, y: number) => this.cells[x + this.w * y].terrain;
   setCell = (x: number, y: number, value: Cell) =>
     (this.cells[x + this.w * y] = value);
   setItemTo = (x: number, y: number, value?: TacticsShip) =>
-    (this.cells[x + this.w * y].item = value);
+    (this.cells[x + this.w * y].ship = value);
   setTerrain = (x: number, y: number, value: TerrainData) =>
     (this.cells[x + this.w * y].terrain = value);
   getCellsInRange(
@@ -41,6 +41,7 @@ export class Grid {
       if (
         !!ignoreCallback &&
         !ignoreCallback(this.cells[i]) &&
+        eucDist > 0 &&
         eucDist <= range
       )
         cells.push(i);
