@@ -57,15 +57,13 @@ export function Contact() {
           </p>
         </div>
       </div>
-      <div className="attribution link big">
-        <img
-          src={YoutubeBg}
-          alt=""
-          className="background"
-          onClick={() =>
-            window.open("https://youtube.com/@PARADIGM_SC", "_blank")
-          }
-        />
+      <div
+        className="attribution link big"
+        onClick={() =>
+          window.open("https://youtube.com/@PARADIGM_SC", "_blank")
+        }
+      >
+        <img src={YoutubeBg} className="background" />
         <h2>YOUTUBE</h2>
         <img src={Youtube} alt="" className="icon" />
         <div className="text-small">
