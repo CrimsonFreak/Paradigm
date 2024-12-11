@@ -22,7 +22,6 @@ export function Home({}) {
     <main className="para-border presentation">
       <div
         className="attribution"
-        onClick={() => window.open("https://discord.gg/HAsWD5ayYg", "_blank")}
       >
         <img src={Attribution} alt="" className="background" />
         <h2>Cpt. SHIFT</h2>
