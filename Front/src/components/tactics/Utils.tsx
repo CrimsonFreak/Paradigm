@@ -77,19 +77,23 @@ export function ShipOnGrid({ ship }: { ship?: TacticsShip }) {
 }
 
 export function ShipInList({
-  data,
+  ship,
   onclick,
   className,
 }: {
-  data: TacticsShip;
+  ship: TacticsShip;
   onclick: React.MouseEventHandler<HTMLDivElement>;
   className: string;
 }) {
-  if (data.health <= 0) return;
+  if (ship.health <= 0) return;
   return (
     <div className={"item " + className} onClick={onclick}>
-      <div className={data.isPlayer ? "green" : "red"}>{data.name}</div>
-      <div> Initiative : {Math.floor(data.initiative * 100)}</div>
+      <ship.icon color={ship.isPlayer ? "green" : "red"} className="icon" />
+      <div className="info">
+        <div className={ship.isPlayer ? "green" : "red"}>{ship.name}</div>
+        <div> Initiative : {Math.floor(ship.initiative * 100)}</div>
+        <div> Coque : {Math.floor(ship.health)}</div>
+      </div>
     </div>
   );
 }

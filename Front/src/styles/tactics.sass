@@ -35,7 +35,7 @@
     border-radius: 5px
     display: flex
     flex-direction: column
-    gap: 5px
+    gap: 10px
     .actions
       display: flex
       gap: 10px
@@ -59,8 +59,18 @@
     .item
       padding: 5px
       border: 1px solid #9cbac3
-      border-radius: 2px
+      border-radius: 5px
       cursor: pointer
+      display: flex
+      align-items: center
+      gap: 5px
+      .icon
+        height: 40px
+      .info
+        display: flex
+        flex-direction: column
+        justify-content: center
+        gap: 0px
       &.current
         border: 2px solid #37ff7a
       &.selected

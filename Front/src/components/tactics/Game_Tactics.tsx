@@ -20,13 +20,18 @@ function Game_Tactics({}) {
   const [ships, setShips] = useState<TacticsShip[]>([]);
   const [grid] = useState(new Grid(20, 20));
   const [action, setAction] = useState(TacticAction.Move);
-  const [itemTurn, setItemTurn] = useState(0);
+  const [itemTurn, setItemTurn] = useState(-1);
   const [selectedShip, setSelectedShip] = useState<TacticsShip | undefined>();
   const [selectedCell, setSelectedCell] = useState(0);
   const [highlightedCells, setHightlightedCells] = useState<number[]>([]);
   const selCell = grid.cells[selectedCell];
 
-  useEffect(() => {
+  
+  useEffect(start, [grid]);
+  useEffect(selectionChange, [action, selectedShip]);
+  useEffect(turnChange, [itemTurn]);
+
+  function start() {
     const data = ShipsData[Ships.Arrow];
     setShips(
       [
@@ -36,10 +41,10 @@ function Game_Tactics({}) {
         new TacticsShip(16, 14, grid, data, false, data.name + " 4"),
       ].sort((it1, it2) => it2.initiative - it1.initiative)
     );
-    setItemTurn(0)
-  }, [grid]);
+    setItemTurn(0);
+  }
 
-  useEffect(() => {
+  function selectionChange() {
     if (!action || !selectedShip?.isPlayer || ships[itemTurn] != selectedShip)
       return;
 
@@ -49,20 +54,23 @@ function Game_Tactics({}) {
         (action == TacticAction.Missiles && cell.terrain?.name == "asteroids")
       );
     }
+
     if (selectedShip) {
       const index = grid.getIndex(selectedShip.x, selectedShip.y);
       highlight(index, selectedShip.ranges[action], callback);
+      setSelectedCell(index);
     }
-  }, [action, selectedShip]);
+  }
 
-  useEffect(() => {
-    const item = ships[itemTurn];
-    if (item?.isPlayer && item.health > 0) select(item);
+  function turnChange() {
+    const ship = ships[itemTurn];
+    console.log(ship);
+    if (ship?.isPlayer && ship.health > 0) select(ship);
     else {
-      item?.AIExecute();
+      ship?.AIExecute();
       setItemTurn(nextItem);
     }
-  }, [itemTurn]);
+  }
 
   function nextItem(i: number) {
     return i >= ships.length - 1 ? 0 : i + 1;
@@ -163,7 +171,7 @@ function Game_Tactics({}) {
               (it == selectedShip ? " selected" : "")
             }
             key={i}
-            data={it}
+            ship={it}
             onclick={() => onCellClick(grid.getIndex(it.x, it.y))}
           />
         ))}

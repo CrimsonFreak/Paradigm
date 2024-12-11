@@ -63,7 +63,7 @@ export function Contact() {
           alt=""
           className="background"
           onClick={() =>
-            window.open("https://www.youtube.com/@PARADIGM_SC", "_blank")
+            window.open("https://youtube.com/@PARADIGM_SC", "_blank")
           }
         />
         <h2>YOUTUBE</h2>
