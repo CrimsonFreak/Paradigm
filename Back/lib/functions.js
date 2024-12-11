@@ -56,9 +56,7 @@ function getStepForCharacter(req, res) {
 
     const textBefore = commonBeforeExists ? fs.readFileSync(commonTextPathBefore).toString() : "";
     const textAfter = commonAfterExists ? fs.readFileSync(commonTextPathAfter).toString() : "";
-
-    console.log(textAfter);
-
+    
     const actualText = fs.readFileSync(`${pathString}-${choice}.md`).toString();
 
     const fullText = (textBefore + actualText + textAfter)

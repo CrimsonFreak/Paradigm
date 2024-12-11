@@ -46,7 +46,7 @@ export class TacticsShip {
     this.data = data;
     this.health = data.health;
     this.initiative = Math.random();
-    this.grid.setItemTo(startX, startY, this);
+    this.grid.setShipTo(startX, startY, this);
   }
 
   get icon() {
@@ -61,6 +61,7 @@ export class TacticsShip {
     return this.data.ranges;
   }
 
+  // TODO: Define available actions per ship
   get actions(): TacticAction[] {
     return Object.values(TacticAction) as TacticAction[];
   }
@@ -77,26 +78,26 @@ export class TacticsShip {
   }
 
   move(x: number, y: number) {
-    this.grid.setItemTo(this.x, this.y);
+    this.grid.setShipTo(this.x, this.y, undefined);
     this.x = x;
     this.y = y;
-    this.grid.setItemTo(x, y, this);
+    this.grid.setShipTo(x, y, this);
     logs.push(
       `${this.isPlayer ? "Your" : "Enemy"} ${this.name} moved to ${x}, ${y}`
     );
   }
 
   shoot(x: number, y: number) {
-    const enemy = this.grid.getItem(x, y);
+    const enemy = this.grid.getShip(x, y);
     logs.push(
       ` ${this.isPlayer ? "Your" : "Enemy"} ${this.name} shoots at ${x}, ${y}`
     );
     if (!enemy) return;
-    else enemy.shootAt(this.data.attack);
+    else enemy.inflict(this.data.attack);
   }
 
   missiles(x: number, y: number) {
-    const enemy = this.grid.getItem(x, y);
+    const enemy = this.grid.getShip(x, y);
     const terrain = this.grid.getTerrain(this.x, this.y);
     logs.push(
       `${this.isPlayer ? "Your" : "Enemy"} ${
@@ -104,10 +105,10 @@ export class TacticsShip {
       } shoots missile at ${x}, ${y}`
     );
     if (!enemy) return;
-    else enemy.shootAt(this.data.missiles + (terrain ? terrain.attack : 0));
+    else enemy.inflict(this.data.missiles + (terrain ? terrain.attack : 0));
   }
 
-  shootAt(rawDamages: number) {
+  inflict(rawDamages: number) {
     const terrain = this.grid.getTerrain(this.x, this.y);
     if (terrain) rawDamages -= terrain.defense;
     rawDamages -= this.data.defense;
@@ -144,7 +145,7 @@ export class TacticsShip {
     ) as number;
     if (!isNaN(targetIndex) && r < this.health / this.maxHealth) {
       const target = this.grid.cells[targetIndex].ship;
-      target?.shootAt(this.data.attack);
+      target?.inflict(this.data.attack);
     } else {
       const cellsMove = this.grid.getCellsInRange(
         x,

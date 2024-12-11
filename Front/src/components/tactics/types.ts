@@ -12,18 +12,18 @@ export enum Ships {
 
 export type TerrainData = {
   name: string,
+  icon: any,
   damage: number,
   skill: number,
   defense: number,
   attack: number,
   evasion: number,
-  icon: any,
 };
 
 export type ShipData = {
   name: string;
-  ranges: Record<TacticAction, number>;
   icon: any;
+  ranges: Record<TacticAction, number>;
   health: number;
   defense: number;
   attack: number;

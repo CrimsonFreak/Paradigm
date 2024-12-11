@@ -17,21 +17,43 @@ import {
 } from "./Utils.tsx";
 import { Modal_Help } from "./Modal_Help.tsx";
 
-function Game_Tactics({}) {
+/**
+ * This component manages the game state and centralizes the UI
+ * Some UI components are in Utils to reduce the complexity of the function
+ */
+function Game_Tactics() {
+  // Keeps track of all the ships currently alive sorted by initiative
   const [ships, setShips] = useState<TacticsShip[]>([]);
+
+  // The grid represents the terrain. It holds all of it's utilities
   const [grid] = useState(new Grid(20, 20));
+
+  // The player selected action
   const [action, setAction] = useState(TacticAction.Move);
+
+  // The index of the ship currently playing
   const [itemTurn, setItemTurn] = useState(-1);
+
+  // The ship object currently selected by the player
   const [selectedShip, setSelectedShip] = useState<TacticsShip | undefined>();
+
+  // The index of the cell currently selected
   const [selectedCell, setSelectedCell] = useState(0);
+
+  // The indices of the cells highlighted (for range visualization purposes)
   const [highlightedCells, setHightlightedCells] = useState<number[]>([]);
+
+  // Is the help modal currently on 
   const [help, setHelp] = useState(false);
+
+  // The actual selected cell object 
   const selCell = grid.cells[selectedCell];
 
   useEffect(onStart, [grid]);
   useEffect(onSelectionChange, [action, selectedShip]);
   useEffect(onTurnChange, [itemTurn]);
 
+  // Effect and click callbacks
   function onStart() {
     const data = ShipsData[Ships.Arrow];
     setShips(
@@ -87,6 +109,7 @@ function Game_Tactics({}) {
     else resetDisplay();
   }
 
+  // Actions
   function resetDisplay() {
     setAction(TacticAction.Move);
     setSelectedShip(undefined);
@@ -129,7 +152,9 @@ function Game_Tactics({}) {
     setItemTurn(getNextShip);
   }
 
-  function Board() {
+  // React helpers to keep things clean in the return call
+  // Not offsetted because relies heavily on the states
+  function Terrain() {
     return (
       <div
         className="terrain"
@@ -162,7 +187,7 @@ function Game_Tactics({}) {
     );
   }
 
-  function ItemList() {
+  function ShipList() {
     return (
       <div className="item-list">
         {ships.map((it, i) => (
@@ -212,9 +237,9 @@ function Game_Tactics({}) {
         <CellInfo />
         <Console />
       </div>
-      <Board />
+      <Terrain />
       <div className="info">
-        <ItemList />
+        <ShipList />
       </div>
       <Tooltip
         id="item-info"

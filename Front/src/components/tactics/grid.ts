@@ -20,11 +20,11 @@ export class Grid {
   getIndex = (x: number, y: number) => x + this.w * y;
   getCoords = (i: number) => ({ x: i % this.w, y: Math.floor(i / this.w) });
   getCell = (x: number, y: number) => this.cells[x + this.w * y];
-  getItem = (x: number, y: number) => this.cells[x + this.w * y].ship;
+  getShip = (x: number, y: number) => this.cells[x + this.w * y].ship;
   getTerrain = (x: number, y: number) => this.cells[x + this.w * y].terrain;
   setCell = (x: number, y: number, value: Cell) =>
     (this.cells[x + this.w * y] = value);
-  setItemTo = (x: number, y: number, value?: TacticsShip) =>
+  setShipTo = (x: number, y: number, value?: TacticsShip) =>
     (this.cells[x + this.w * y].ship = value);
   setTerrain = (x: number, y: number, value: TerrainData) =>
     (this.cells[x + this.w * y].terrain = value);
@@ -36,15 +36,12 @@ export class Grid {
   ) {
     const cells: number[] = [];
     for (let i = 0; i < this.cells.length; i++) {
-      const nextCoords = this.getCoords(i);
-      const eucDist = this.eucliDist(x, y, nextCoords.x, nextCoords.y);
-      if (
-        !!ignoreCallback &&
-        !ignoreCallback(this.cells[i]) &&
-        eucDist > 0 &&
-        eucDist <= range
-      )
-        cells.push(i);
+      const coords = this.getCoords(i);
+      const eucliDist = this.eucliDist(x, y, coords.x, coords.y);
+      const shouldIgnore = !!ignoreCallback && ignoreCallback(this.cells[i]);
+
+      if (shouldIgnore || eucliDist == 0 || eucliDist > range) continue;
+      else cells.push(i);
     }
     return cells;
   }
