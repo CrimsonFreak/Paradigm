@@ -1,16 +1,19 @@
 import Discord from "../../assets/DISCORD.png";
 import Spectrum from "../../assets/SPECTRUM.png";
 import Youtube from "../../assets/YOUTUBE.png";
+import YoutubeBg from "../../assets/YOUTUBE BG.png";
+import SpectrumBg from "../../assets/SPECTRUM BG.png";
+import DiscordBg from "../../assets/DISCORD BG.png";
 import Attribution from "../../assets/ATTRIBUTION.png";
 
 export function Contact() {
   return (
     <div className="presentation">
       <div
-        className="attribution link"
+        className="attribution link big"
         onClick={() => window.open("https://discord.gg/HAsWD5ayYg", "_blank")}
       >
-        <img src={Attribution} alt="" className="background" />
+        <img src={DiscordBg} alt="" className="background" />
         <h2>DISCORD</h2>
         <img src={Discord} alt="" className="icon" />
         <div className="text-small">
@@ -33,12 +36,12 @@ export function Contact() {
         </div>
       </div>
       <div
-        className="attribution link"
+        className="attribution link big"
         onClick={() =>
           window.open("https://robertsspaceindustries.com/orgs/PRDGM", "_blank")
         }
       >
-        <img src={Attribution} alt="" className="background" />
+        <img src={SpectrumBg} alt="" className="background" />
         <h2>SPECTRUM </h2>
         <img src={Spectrum} alt="" className="icon" />
         <div className="text-small">
@@ -54,9 +57,9 @@ export function Contact() {
           </p>
         </div>
       </div>
-      <div className="attribution link">
+      <div className="attribution link big">
         <img
-          src={Attribution}
+          src={YoutubeBg}
           alt=""
           className="background"
           onClick={() =>
